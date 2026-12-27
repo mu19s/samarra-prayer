@@ -1,0 +1,3302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مواقيت سامراء">
+<meta name="mobile-web-app-capable" content="yes">
+<title>مواقيت الصلاة — مدينة سامراء وضواحيها</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b3d2e'/%3E%3Cpath d='M36 14a18 18 0 1 0 14 29A14 14 0 1 1 36 14z' fill='%23e5c158'/%3E%3Ccircle cx='44' cy='22' r='3' fill='%23e5c158'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b3d2e'/%3E%3Cpath d='M102 38a50 50 0 1 0 40 82 39 39 0 1 1-40-82z' fill='%23e5c158'/%3E%3Ccircle cx='124' cy='62' r='8' fill='%23e5c158'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f2f6f4;
+    --surface: #ffffff;
+    --surface-2: #eaf1ed;
+    --text: #10241d;
+    --text-muted: #587066;
+    --border: rgba(16, 36, 29, 0.08);
+    --primary: #0d5c46;
+    --primary-light: #158062;
+    --primary-dark: #07382a;
+    --primary-soft: rgba(13, 92, 70, 0.10);
+    --gold: #c99a2e;
+    --gold-light: #f2d582;
+    --gold-soft: rgba(201, 154, 46, 0.14);
+    --shadow-sm: 0 2px 10px rgba(7, 56, 42, 0.06);
+    --shadow-md: 0 12px 32px rgba(7, 56, 42, 0.13);
+    --nav-bg: rgba(255, 255, 255, 0.93);
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #071410;
+    --surface: #0f231d;
+    --surface-2: #163028;
+    --text: #eff7f3;
+    --text-muted: #8fa99e;
+    --border: rgba(255, 255, 255, 0.08);
+    --primary: #189c77;
+    --primary-light: #22b88d;
+    --primary-dark: #06281e;
+    --primary-soft: rgba(24, 156, 119, 0.18);
+    --gold: #e5be5c;
+    --gold-light: #f7de93;
+    --gold-soft: rgba(229, 190, 92, 0.16);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.45);
+    --nav-bg: rgba(15, 35, 29, 0.93);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "Segoe UI", "Geeza Pro", "Tahoma", "Arial", sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.28s ease, color 0.28s ease;
+  }
+
+  .app-shell {
+    max-width: 520px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Header */
+  .top-header {
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #0d5c46, #062a20);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f2d582;
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .brand-icon::after {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: linear-gradient(120deg, transparent 35%, rgba(242, 213, 130, 0.3) 50%, transparent 65%);
+    animation: sheen 4.5s infinite ease-in-out;
+  }
+
+  @keyframes sheen {
+    0%, 70% { transform: translateX(120%); }
+    100% { transform: translateX(-120%); }
+  }
+
+  .brand-text h1 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-text p {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+  }
+
+  .icon-btn:active { transform: scale(0.92); }
+  .icon-btn.playing {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Views */
+  .view {
+    display: none;
+    padding: 4px 16px 16px;
+    animation: viewSlide 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .view.active { display: block; }
+
+  @keyframes viewSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Floating Audio Bar */
+  .audio-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: linear-gradient(135deg, #0b4f3c, #062d22);
+    color: #fff;
+    border: 1px solid rgba(242, 213, 130, 0.32);
+    border-radius: 14px;
+    padding: 9px 12px;
+    margin: 0 16px 10px;
+    box-shadow: var(--shadow-md);
+    animation: viewSlide 0.2s ease;
+  }
+
+  .audio-bar.visible { display: flex; }
+
+  .audio-bar-info {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    min-width: 0;
+  }
+
+  .audio-bar-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .eq-bars span {
+    width: 3px;
+    background: #f2d582;
+    border-radius: 2px;
+    animation: eqBounce 0.9s infinite ease-in-out;
+  }
+
+  .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+  .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes eqBounce {
+    0%, 100% { height: 4px; }
+    50% { height: 14px; }
+  }
+
+  .audio-stop-btn {
+    border: none;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Hero Countdown Card with subtle celestial motion */
+  .hero-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    padding: 20px 18px 18px;
+    background: linear-gradient(145deg, #0c5440 0%, #063024 55%, #041d17 100%);
+    color: #ffffff;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 14px;
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: -30px;
+    opacity: 0.08;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f2d582' stroke-width='1'%3E%3Cpath d='M30 0l8 22 22 8-22 8-8 22-8-22L0 30l22-8z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 56px 56px;
+    animation: driftPattern 32s linear infinite;
+  }
+
+  @keyframes driftPattern {
+    from { transform: translate(0, 0); }
+    to { transform: translate(56px, 56px); }
+  }
+
+  .hero-orb {
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(242, 213, 130, 0.22) 0%, transparent 70%);
+    top: -55px;
+    left: -45px;
+    pointer-events: none;
+    animation: floatOrb 7s ease-in-out infinite;
+  }
+
+  @keyframes floatOrb {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(12px, 10px) scale(1.08); }
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(242, 213, 130, 0.3);
+    color: #f7de93;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px #4ade80;
+    animation: pulse 1.8s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.82); }
+  }
+
+  .clock-now {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.86);
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .next-prayer-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .next-label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.76);
+    margin-bottom: 2px;
+  }
+
+  .next-name {
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+
+  .next-time-badge {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #f7de93;
+    margin-top: 3px;
+  }
+
+  .countdown-box {
+    text-align: left;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .countdown-caption {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.74);
+    text-align: left;
+    direction: rtl;
+    margin-bottom: 2px;
+  }
+
+  .countdown-timer {
+    font-size: 1.65rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+    color: #f7de93;
+    line-height: 1.1;
+  }
+
+  .progress-track {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #e5be5c, #4ade80);
+    transition: width 0.5s ease;
+  }
+
+  .hero-footer {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.76);
+  }
+
+  /* Date Navigator */
+  .date-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 14px;
+  }
+
+  .date-nav-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: none;
+    background: var(--surface-2);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+
+  .date-nav-btn:active { transform: scale(0.92); }
+
+  .date-center {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .gregorian-date { font-size: 0.94rem; font-weight: 800; color: var(--text); }
+  .hijri-date { font-size: 0.76rem; color: var(--text-muted); margin-top: 1px; }
+
+  .hidden-date-input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .today-return-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--gold-soft);
+    border: 1px solid rgba(201, 154, 46, 0.35);
+    color: var(--text);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .today-return-banner.visible { display: flex; }
+
+  .btn-return {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* Prayer List */
+  .prayer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+
+  .prayer-row {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .prayer-row.is-next {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, var(--primary-soft), var(--surface));
+    box-shadow: 0 6px 20px rgba(13, 92, 70, 0.15);
+  }
+
+  .prayer-row.is-current {
+    border-color: rgba(201, 154, 46, 0.55);
+    background: linear-gradient(135deg, var(--gold-soft), var(--surface));
+  }
+
+  .prayer-row.is-passed { opacity: 0.68; }
+
+  .prayer-right { display: flex; align-items: center; gap: 12px; }
+
+  .prayer-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .prayer-row.is-next .prayer-icon { background: var(--primary); color: #ffffff; }
+  .prayer-row.is-current .prayer-icon { background: var(--gold); color: #07231a; }
+
+  .prayer-info { display: flex; flex-direction: column; }
+  .prayer-name { font-size: 1rem; font-weight: 800; color: var(--text); }
+  .prayer-tag { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-top: 1px; }
+  .prayer-row.is-next .prayer-tag { color: var(--primary); }
+  .prayer-row.is-current .prayer-tag { color: var(--gold); }
+
+  .prayer-time-wrap { text-align: left; direction: ltr; unicode-bidi: isolate; }
+  .prayer-time { font-size: 1.22rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text); }
+  .prayer-period { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-right: 4px; }
+  .prayer-row.is-next .prayer-time { color: var(--primary); }
+
+  /* Quick Action Strip */
+  .quick-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .action-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.83rem;
+    font-weight: 700;
+    padding: 11px 10px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+
+  .action-btn:active { transform: scale(0.97); }
+
+  /* ADHKAR & DUAS VIEW */
+  .sub-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .sub-tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 9px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .sub-tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .adhkar-summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .adhkar-summary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.83rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .adhkar-reset-link {
+    border: none;
+    background: var(--surface-2);
+    color: var(--primary);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .mini-progress-track {
+    height: 7px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .mini-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--gold));
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .dhikr-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 15px 14px 12px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .dhikr-card:active { transform: scale(0.985); }
+
+  .dhikr-card.done {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, var(--primary-soft), var(--surface));
+  }
+
+  .dhikr-text {
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.85;
+    color: var(--text);
+    margin: 0 0 8px;
+  }
+
+  .dhikr-virtue {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin: 0 0 10px;
+  }
+
+  .dhikr-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .dhikr-counter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 5px 13px;
+    border-radius: 999px;
+    min-width: 78px;
+    justify-content: center;
+  }
+
+  .dhikr-card.done .dhikr-counter-badge {
+    background: var(--gold);
+    color: #07231a;
+  }
+
+  .dua-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 15px 14px 12px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .dua-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+
+  .dua-source {
+    font-size: 0.73rem;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  .copy-mini-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* ELECTRONIC TASBIH VIEW */
+  .tasbih-presets {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+
+  .tasbih-presets::-webkit-scrollbar { display: none; }
+
+  .chip-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.79rem;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+
+  .chip-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .tasbih-stage {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 16px 20px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tasbih-dhikr-display {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 4px;
+    min-height: 32px;
+  }
+
+  .tasbih-goal-status {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  /* Electronic Counter Ring */
+  .ring-container {
+    position: relative;
+    width: 224px;
+    height: 224px;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ring-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    pointer-events: none;
+  }
+
+  .ring-bg {
+    fill: none;
+    stroke: var(--surface-2);
+    stroke-width: 10;
+  }
+
+  .ring-progress {
+    fill: none;
+    stroke: url(#tasbihGrad);
+    stroke-width: 10;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tasbih-tap-btn {
+    width: 182px;
+    height: 182px;
+    border-radius: 50%;
+    border: 3px solid rgba(242, 213, 130, 0.45);
+    background: radial-gradient(circle at 35% 30%, #147a5d 0%, #094534 62%, #05261c 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 14px 30px rgba(7, 56, 42, 0.34), inset 0 2px 10px rgba(255, 255, 255, 0.22);
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    transition: transform 0.09s ease, box-shadow 0.12s ease;
+  }
+
+  .tasbih-tap-btn:active {
+    transform: scale(0.94);
+    box-shadow: 0 6px 14px rgba(7, 56, 42, 0.32), inset 0 3px 12px rgba(0, 0, 0, 0.28);
+  }
+
+  .digital-lcd {
+    font-size: 3.1rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: #f7de93;
+    text-shadow: 0 0 18px rgba(247, 222, 147, 0.38);
+    letter-spacing: 0.02em;
+  }
+
+  .tap-hint {
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.78);
+    margin-top: 6px;
+    font-weight: 700;
+  }
+
+  .ripple-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(247, 222, 147, 0.36);
+    transform: scale(0);
+    animation: rippleAnim 0.52s ease-out forwards;
+    pointer-events: none;
+  }
+
+  @keyframes rippleAnim {
+    to { transform: scale(2.8); opacity: 0; }
+  }
+
+  .tasbih-controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .tasbih-mini-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .goal-config-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 13px 14px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 10px;
+  }
+
+  .goal-config-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    font-weight: 800;
+    margin-bottom: 9px;
+  }
+
+  .goal-chips {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .custom-input-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .text-input {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 9px 12px;
+    border-radius: 10px;
+    outline: none;
+  }
+
+  .text-input:focus {
+    border-color: var(--primary);
+  }
+
+  .btn-apply {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0 14px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  /* CELEBRATION MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 22, 16, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 200;
+    animation: fadeOnly 0.25s ease;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  @keyframes fadeOnly {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 430px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1.5px solid rgba(229, 190, 92, 0.45);
+    border-radius: 24px;
+    padding: 20px 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    text-align: center;
+    position: relative;
+    animation: modalPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes modalPop {
+    from { opacity: 0; transform: scale(0.9) translateY(16px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .celebration-badge {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e5be5c, #b9861d);
+    color: #07231a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 22px rgba(229, 190, 92, 0.4);
+  }
+
+  .modal-title {
+    margin: 0 0 4px;
+    font-size: 1.24rem;
+    font-weight: 900;
+    color: var(--primary);
+  }
+
+  .modal-sub {
+    margin: 0 0 14px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  .verse-box {
+    background: linear-gradient(145deg, #0b4f3c, #062b20);
+    color: #fff;
+    border-radius: 18px;
+    padding: 16px 14px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(242, 213, 130, 0.32);
+  }
+
+  .verse-arabic {
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.9;
+    color: #fffdf5;
+    margin-bottom: 6px;
+  }
+
+  .verse-ref {
+    font-size: 0.76rem;
+    color: #f2d582;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .reciter-player {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.11);
+    border-radius: 12px;
+    padding: 8px 10px;
+  }
+
+  .reciter-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: right;
+    color: #f7de93;
+  }
+
+  .reciter-play-btn {
+    border: none;
+    background: #f2d582;
+    color: #07231a;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .modal-dua-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 14px;
+    font-size: 0.86rem;
+    line-height: 1.75;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .modal-dua-label {
+    font-size: 0.73rem;
+    color: var(--primary);
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  /* Sparkle particles */
+  .sparkle-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 210;
+    overflow: hidden;
+  }
+
+  .sparkle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: sparkleFall 1.8s ease-out forwards;
+  }
+
+  @keyframes sparkleFall {
+    0% { transform: translateY(-20px) scale(0.6) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(85vh) scale(1.1) rotate(360deg); opacity: 0; }
+  }
+
+  /* Monthly View */
+  .section-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin: 4px 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .month-pills {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+
+  .month-pills::-webkit-scrollbar { display: none; }
+
+  .month-pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .month-pill.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  .table-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    max-height: calc(100vh - 245px);
+    overflow-y: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    text-align: center;
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--primary-dark);
+    color: #f7de93;
+    font-weight: 700;
+    padding: 10px 4px;
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 9px 4px;
+    border-bottom: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  tbody tr { cursor: pointer; transition: background 0.12s ease; }
+  tbody tr:hover { background: var(--surface-2); }
+  tbody tr.today-row { background: var(--primary-soft); font-weight: 800; color: var(--primary); }
+
+  .table-hint {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 8px 10px;
+    background: var(--surface-2);
+  }
+
+  /* Settings & Adhan View */
+  .card-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card-group-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+  }
+
+  .adhan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+
+  .adhan-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 11px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .adhan-item.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .adhan-item-name {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .adhan-item-sub {
+    font-size: 0.71rem;
+    color: var(--text-muted);
+  }
+
+  .adhan-preview-btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .setting-row:last-child { border-bottom: none; padding-bottom: 2px; }
+  .setting-label { font-size: 0.86rem; font-weight: 700; }
+  .setting-sub { font-size: 0.73rem; color: var(--text-muted); }
+
+  .seg-control {
+    display: inline-flex;
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .seg-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  .switch {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+
+  .switch input { opacity: 0; width: 0; height: 0; }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    transition: 0.2s;
+  }
+
+  .slider::before {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    right: 2px;
+    bottom: 2px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    transition: 0.2s;
+  }
+
+  .switch input:checked + .slider { background: var(--primary); border-color: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(-20px); }
+
+  .install-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .install-panel { display: none; }
+  .install-panel.active { display: block; }
+
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 0.82rem;
+  }
+
+  .step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 0.76rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .btn-full {
+    width: 100%;
+    border: none;
+    background: var(--primary);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .btn-secondary {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  /* Bottom Navigation (5 Tabs) */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 520px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 7px 6px calc(7px + env(safe-area-inset-bottom, 0px));
+    z-index: 50;
+  }
+
+  .nav-item {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 2px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.68rem;
+    font-weight: 800;
+    transition: color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+  }
+
+  .nav-item:active { transform: scale(0.94); }
+
+  .nav-item.active {
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: #072c21;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 999px;
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 250;
+    white-space: nowrap;
+  }
+
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .leap-note {
+    display: none;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .leap-note.visible { display: block; }
+</style>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+</head>
+<body>
+<div class="app-shell">
+  <!-- Header -->
+  <header class="top-header">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          <path d="M19 3v4"/><path d="M21 5h-4"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>مواقيت الصلاة</h1>
+        <p>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          مدينة سامراء وضواحيها
+        </p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="adhanQuickBtn" class="icon-btn" type="button" title="استماع للأذان" aria-label="استماع للأذان">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      </button>
+      <button id="themeQuickBtn" class="icon-btn" type="button" title="تبديل المظهر" aria-label="تبديل المظهر">
+        <svg id="themeQuickIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Audio Bar -->
+  <div id="audioBar" class="audio-bar" role="status">
+    <div class="audio-bar-info">
+      <div class="eq-bars"><span></span><span></span><span></span></div>
+      <span id="audioBarTitle" class="audio-bar-title">جاري التشغيل...</span>
+    </div>
+    <button id="stopAudioBarBtn" class="audio-stop-btn" type="button">إيقاف</button>
+  </div>
+
+  <!-- VIEW 1: TODAY -->
+  <main id="view-today" class="view active">
+    <section class="hero-card" aria-live="polite">
+      <div class="hero-pattern"></div>
+      <div class="hero-orb"></div>
+      <div class="hero-content">
+        <div class="hero-top">
+          <span class="status-pill">
+            <span class="live-dot"></span>
+            <span id="currentStateLabel">الوقت الحالي</span>
+          </span>
+          <span id="liveClock" class="clock-now">--:--:--</span>
+        </div>
+
+        <div class="next-prayer-row">
+          <div>
+            <div class="next-label" id="nextPrayerLabel">الصلاة القادمة</div>
+            <div class="next-name" id="nextPrayerName">الفجر</div>
+            <div class="next-time-badge" id="nextPrayerTime">--:--</div>
+          </div>
+          <div class="countdown-box">
+            <div class="countdown-caption">الوقت المتبقي</div>
+            <div class="countdown-timer" id="countdownTimer">00:00:00</div>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div class="hero-footer">
+          <span id="prevPrayerFooter">السابقة: --</span>
+          <span id="progressPercent">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="date-bar">
+      <button id="prevDayBtn" class="date-nav-btn" type="button" aria-label="اليوم السابق">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <div class="date-center" title="اضغط لاختيار أي تاريخ ميلادي">
+        <div id="gregorianDateText" class="gregorian-date">---</div>
+        <div id="hijriDateText" class="hijri-date">---</div>
+        <input id="datePickerInput" class="hidden-date-input" type="date" aria-label="اختيار التاريخ الميلادي">
+      </div>
+      <button id="nextDayBtn" class="date-nav-btn" type="button" aria-label="اليوم التالي">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div id="todayReturnBanner" class="today-return-banner">
+      <span>أنت تستعرض تاريخاً آخر غير اليوم</span>
+      <button id="returnTodayBtn" class="btn-return" type="button">العودة لليوم</button>
+    </div>
+
+    <div id="leapNote" class="leap-note">ملاحظة: يوم 29 شباط يعرض توقيت 28 شباط المعتمد في الجدول السنوي.</div>
+
+    <section id="prayerList" class="prayer-list" aria-label="مواقيت اليوم"></section>
+
+    <div class="quick-actions">
+      <button id="copyTodayBtn" class="action-btn" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        نسخ مواقيت اليوم
+      </button>
+      <button id="jumpMonthBtn" class="action-btn" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+        عرض جدول الشهر
+      </button>
+    </div>
+  </main>
+
+  <!-- VIEW 2: ADHKAR & PROPHETIC DUAS -->
+  <section id="view-adhkar" class="view">
+    <div class="sub-tabs">
+      <button id="subMorningBtn" class="sub-tab-btn active" type="button">أذكار الصباح</button>
+      <button id="subDuasBtn" class="sub-tab-btn" type="button">أدعية من السنة النبوية</button>
+    </div>
+
+    <div id="panelMorning">
+      <div class="adhkar-summary">
+        <div class="adhkar-summary-top">
+          <span id="adhkarProgressText">تم إنجاز ٠ من ١٠ أذكار</span>
+          <button id="resetAdhkarBtn" class="adhkar-reset-link" type="button">إعادة تعيين</button>
+        </div>
+        <div class="mini-progress-track">
+          <div id="adhkarProgressFill" class="mini-progress-fill"></div>
+        </div>
+      </div>
+      <div id="morningAdhkarList"></div>
+    </div>
+
+    <div id="panelDuas" style="display:none;">
+      <div id="propheticDuasList"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: ELECTRONIC TASBIH -->
+  <section id="view-tasbih" class="view">
+    <div id="tasbihPresets" class="tasbih-presets" aria-label="اختيار الذكر"></div>
+
+    <div class="tasbih-stage">
+      <div id="tasbihDhikrText" class="tasbih-dhikr-display">سبحان الله</div>
+      <div id="tasbihGoalStatus" class="tasbih-goal-status">الهدف: ٣٣ • الإجمالي الكلي: ٠</div>
+
+      <div class="ring-container">
+        <svg class="ring-svg" viewBox="0 0 220 220" aria-hidden="true">
+          <defs>
+            <linearGradient id="tasbihGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e5be5c"/>
+              <stop offset="100%" stop-color="#22c55e"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="110" cy="110" r="98"></circle>
+          <circle id="tasbihRingArc" class="ring-progress" cx="110" cy="110" r="98" stroke-dasharray="615.75" stroke-dashoffset="615.75"></circle>
+        </svg>
+
+        <button id="tasbihTapBtn" class="tasbih-tap-btn" type="button" aria-label="تسبيح">
+          <span id="tasbihCountNum" class="digital-lcd">٠</span>
+          <span class="tap-hint">اضغط للتسبيح</span>
+        </button>
+      </div>
+
+      <div class="tasbih-controls-row">
+        <button id="tasbihResetBtn" class="tasbih-mini-btn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          تصفير العداد
+        </button>
+        <button id="tasbihSoundBtn" class="tasbih-mini-btn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span id="tasbihSoundLabel">الصوت: مفعل</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="goal-config-card">
+      <div class="goal-config-header">
+        <span>تحديد هدف المسبحة</span>
+        <span style="font-size:0.73rem;color:var(--text-muted);">عند الإكمال تُتلى آية بصوت المنشاوي</span>
+      </div>
+      <div id="goalChips" class="goal-chips">
+        <button class="chip-btn active" data-goal="33" type="button">٣٣</button>
+        <button class="chip-btn" data-goal="100" type="button">١٠٠</button>
+        <button class="chip-btn" data-goal="300" type="button">٣٠٠</button>
+        <button class="chip-btn" data-goal="1000" type="button">١٠٠٠</button>
+      </div>
+      <div class="custom-input-row" style="margin-bottom:8px;">
+        <input id="customGoalInput" class="text-input" type="number" min="1" max="100000" placeholder="أدخل هدفاً مخصصاً (مثلاً 50)">
+        <button id="applyGoalBtn" class="btn-apply" type="button">تحديد</button>
+      </div>
+      <div class="custom-input-row">
+        <input id="customDhikrInput" class="text-input" type="text" maxlength="60" placeholder="أو اكتب ذكراً مخصصاً...">
+        <button id="applyDhikrBtn" class="btn-apply" type="button">تعيين</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: MONTHLY SCHEDULE -->
+  <section id="view-monthly" class="view">
+    <div class="section-title">
+      <span>الجدول الشهري — سامراء</span>
+      <span id="monthlyCountBadge" style="font-size:0.78rem;color:var(--text-muted);font-weight:700;"></span>
+    </div>
+    <div id="monthPills" class="month-pills" role="tablist" aria-label="أشهر السنة"></div>
+    <div class="table-card">
+      <div class="table-scroll" id="tableScroll">
+        <table>
+          <thead>
+            <tr>
+              <th>اليوم</th>
+              <th>الفجر</th>
+              <th>الشروق</th>
+              <th>الظهر</th>
+              <th>العصر</th>
+              <th>المغرب</th>
+              <th>العشاء</th>
+            </tr>
+          </thead>
+          <tbody id="monthlyTableBody"></tbody>
+        </table>
+      </div>
+      <div class="table-hint">اضغط على أي يوم في الجدول لعرضه بالتفصيل في شاشة اليوم</div>
+    </div>
+  </section>
+
+  <!-- VIEW 5: SETTINGS, ADHAN & INSTALL -->
+  <section id="view-settings" class="view">
+    <div class="card-group">
+      <h2 class="card-group-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        أصوات الأذان والتنبيه
+      </h2>
+
+      <div class="setting-row" style="padding-top:0;">
+        <div>
+          <div class="setting-label">تشغيل الأذان تلقائياً عند دخول الوقت</div>
+          <div class="setting-sub">يعمل أثناء فتح التطبيق (مع بديل بدون إنترنت)</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="chimeToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div id="adhanVoiceList" class="adhan-list" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card-group">
+      <h2 class="card-group-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        تنبيهات الخلفية عبر التقويم (.ics)
+      </h2>
+      <div class="setting-sub" style="margin-bottom:10px;line-height:1.6;">
+        أضف مواقيت سامراء (الصلوات الخمس) إلى تقويم الآيفون أو أندرويد لتصلك إشعارات تلقائية في الخلفية حتى والشاشة مقفلة وبدون إنترنت.
+      </div>
+
+      <div class="setting-row" style="padding-top:4px;">
+        <div>
+          <div class="setting-label">نطاق التصدير</div>
+          <div class="setting-sub">الشهر الحالي أو السنة كاملة</div>
+        </div>
+        <div class="seg-control">
+          <button class="seg-btn active" id="icsScopeMonthBtn" type="button">الشهر الحالي</button>
+          <button class="seg-btn" id="icsScopeYearBtn" type="button">السنة كاملة</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">وقت التنبيه</div>
+          <div class="setting-sub">متى يرن إشعار التقويم</div>
+        </div>
+        <div class="seg-control">
+          <button class="seg-btn active" id="icsLead0Btn" type="button">عند الوقت</button>
+          <button class="seg-btn" id="icsLead5Btn" type="button">قبل 5 د</button>
+          <button class="seg-btn" id="icsLead10Btn" type="button">قبل 10 د</button>
+        </div>
+      </div>
+
+      <button id="exportIcsBtn" class="btn-full" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+        تنزيل ملف تنبيهات التقويم (.ics)
+      </button>
+    </div>
+
+
+    <div class="card-group">
+      <h2 class="card-group-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        إعدادات العرض
+      </h2>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">المظهر</div>
+          <div class="setting-sub">فاتح أو داكن مريح للعين</div>
+        </div>
+        <div class="seg-control">
+          <button class="seg-btn" id="themeLightBtn" type="button">فاتح</button>
+          <button class="seg-btn" id="themeDarkBtn" type="button">داكن</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">نظام الوقت</div>
+          <div class="setting-sub">12 ساعة (ص/م) أو 24 ساعة</div>
+        </div>
+        <div class="seg-control">
+          <button class="seg-btn" id="fmt12Btn" type="button">12 ساعة</button>
+          <button class="seg-btn" id="fmt24Btn" type="button">24 ساعة</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">شكل الأرقام</div>
+          <div class="setting-sub">أرقام هندية (٠١٢٣) أو قياسية (0123)</div>
+        </div>
+        <div class="seg-control">
+          <button class="seg-btn" id="numArBtn" type="button">٠١٢٣</button>
+          <button class="seg-btn" id="numEnBtn" type="button">0123</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-group">
+      <h2 class="card-group-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+        تثبيت الواجهة كتطبيق على هاتفك
+      </h2>
+
+      <div class="install-tabs">
+        <button class="seg-btn active" id="tabIosBtn" type="button" style="padding:9px;background:var(--primary);color:#fff;">آيفون (iPhone)</button>
+        <button class="seg-btn" id="tabAndroidBtn" type="button" style="padding:9px;background:var(--surface-2);">أندرويد (Android)</button>
+      </div>
+
+      <div id="panelIos" class="install-panel active">
+        <div class="step-item"><div class="step-num">1</div><div>افتح رابط التطبيق على GitHub Pages عبر متصفح <strong>Safari</strong>.</div></div>
+        <div class="step-item"><div class="step-num">2</div><div>اضغط على زر <strong>المشاركة (Share)</strong> أسفل الشاشة.</div></div>
+        <div class="step-item"><div class="step-num">3</div><div>اختر <strong>إضافة إلى الشاشة الرئيسية</strong> ثم <strong>إضافة</strong> ليظهر كأيقونة تطبيق مستقلة.</div></div>
+      </div>
+
+      <div id="panelAndroid" class="install-panel">
+        <div class="step-item"><div class="step-num">1</div><div>افتح رابط التطبيق على GitHub Pages عبر متصفح <strong>Chrome</strong>.</div></div>
+        <div class="step-item"><div class="step-num">2</div><div>اضغط على قائمة النقاط الثلاث <strong>(⋮)</strong> أعلى المتصفح.</div></div>
+        <div class="step-item"><div class="step-num">3</div><div>اختر <strong>تثبيت التطبيق</strong> أو <strong>الإضافة إلى الشاشة الرئيسية</strong>.</div></div>
+      </div>
+
+      <button id="exportJsonBtn" class="btn-full" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        تنزيل قاعدة بيانات السنة الكاملة (JSON)
+      </button>
+    </div>
+
+    <div style="text-align:center;font-size:0.75rem;color:var(--text-muted);padding:4px 0 8px;">
+      المصدر: جدول مواقيت الصلاة لمدينة سامراء وضواحيها (365 يوماً)
+    </div>
+  </section>
+
+  <!-- Bottom Tab Navigation (5 Tabs) -->
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button class="nav-item active" data-tab="today" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>اليوم</span>
+    </button>
+    <button class="nav-item" data-tab="adhkar" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>الأذكار</span>
+    </button>
+    <button class="nav-item" data-tab="tasbih" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="1.5" fill="currentColor"/><circle cx="12" cy="20" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="20" cy="12" r="1.5" fill="currentColor"/></svg>
+      <span>المسبحة</span>
+    </button>
+    <button class="nav-item" data-tab="monthly" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+      <span>الجدول</span>
+    </button>
+    <button class="nav-item" data-tab="settings" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+      <span>التطبيق</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Goal Completion Celebration Modal -->
+<div id="goalModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+  <div class="modal-card">
+    <div class="celebration-badge" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    </div>
+    <h2 id="goalModalTitle" class="modal-title">مبارك على تحقيق الهدف!</h2>
+    <p id="goalModalSub" class="modal-sub">تقبّل الله طاعتك وذكرك</p>
+
+    <div class="verse-box">
+      <div id="modalVerseText" class="verse-arabic"></div>
+      <div id="modalVerseRef" class="verse-ref"></div>
+      <div class="reciter-player">
+        <div class="reciter-label">تلاوة مرتلة (<span id="modalVerseNum">١ / ٣٠</span>)<br>الشيخ محمد صديق المنشاوي</div>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <button id="modalNextVerseBtn" class="reciter-play-btn" style="background:rgba(255,255,255,0.18);color:#fff;" type="button">آية أخرى</button>
+          <button id="modalPlayVerseBtn" class="reciter-play-btn" type="button">تشغيل التلاوة</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-dua-box">
+      <div class="modal-dua-label">دعاء مبارك</div>
+      <div id="modalDuaText"></div>
+    </div>
+
+    <div class="modal-actions">
+      <button id="modalNewRoundBtn" class="btn-full" style="margin-top:0;" type="button">بدء جولة جديدة</button>
+      <button id="modalCloseBtn" class="btn-full btn-secondary" style="margin-top:0;" type="button">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div id="sparkleLayer" class="sparkle-layer"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  // 365-day verified prayer times for Samarra & suburbs (24h HH:MM)
+  const PRAYER_DATA = {"1":[["05:41","07:09","12:13","14:51","17:10","18:30"],["05:41","07:09","12:14","14:52","17:10","18:31"],["05:41","07:09","12:14","14:52","17:11","18:32"],["05:42","07:09","12:14","14:53","17:12","18:32"],["05:42","07:09","12:15","14:54","17:13","18:33"],["05:42","07:09","12:15","14:55","17:14","18:34"],["05:42","07:09","12:16","14:56","17:14","18:35"],["05:42","07:09","12:16","14:56","17:15","18:35"],["05:42","07:09","12:17","14:57","17:16","18:36"],["05:42","07:09","12:17","14:58","17:17","18:37"],["05:42","07:09","12:17","14:59","17:18","18:38"],["05:42","07:09","12:18","15:00","17:19","18:39"],["05:42","07:09","12:18","15:00","17:20","18:39"],["05:42","07:09","12:19","15:01","17:21","18:40"],["05:42","07:08","12:19","15:02","17:22","18:41"],["05:42","07:08","12:19","15:03","17:23","18:42"],["05:42","07:08","12:20","15:04","17:24","18:43"],["05:42","07:08","12:20","15:05","17:25","18:44"],["05:41","07:07","12:20","15:06","17:26","18:44"],["05:41","07:07","12:21","15:06","17:26","18:45"],["05:41","07:07","12:21","15:07","17:27","18:46"],["05:41","07:06","12:21","15:08","17:28","18:47"],["05:40","07:06","12:21","15:09","17:29","18:48"],["05:40","07:05","12:22","15:10","17:30","18:49"],["05:40","07:05","12:22","15:11","17:31","18:50"],["05:39","07:04","12:22","15:12","17:32","18:50"],["05:39","07:03","12:22","15:12","17:33","18:51"],["05:38","07:03","12:22","15:13","17:34","18:52"],["05:38","07:02","12:23","15:14","17:35","18:53"],["05:37","07:02","12:23","15:15","17:36","18:54"],["05:37","07:01","12:23","15:16","17:37","18:55"]],"2":[["05:36","07:00","12:23","15:17","17:38","18:56"],["05:35","06:59","12:23","15:17","17:39","18:56"],["05:35","06:59","12:23","15:18","17:40","18:57"],["05:34","06:58","12:23","15:19","17:41","18:58"],["05:33","06:57","12:23","15:20","17:42","18:59"],["05:33","06:56","12:24","15:20","17:43","19:00"],["05:32","06:55","12:24","15:21","17:44","19:01"],["05:31","06:55","12:24","15:22","17:45","19:02"],["05:30","06:54","12:24","15:23","17:46","19:02"],["05:30","06:53","12:24","15:23","17:47","19:03"],["05:29","06:52","12:24","15:24","17:48","19:04"],["05:28","06:51","12:24","15:25","17:49","19:05"],["05:27","06:50","12:24","15:26","17:50","19:06"],["05:26","06:49","12:24","15:26","17:51","19:07"],["05:25","06:48","12:24","15:27","17:52","19:08"],["05:24","06:47","12:24","15:28","17:53","19:08"],["05:23","06:46","12:23","15:28","17:54","19:09"],["05:22","06:45","12:23","15:29","17:55","19:10"],["05:21","06:44","12:23","15:30","17:55","19:11"],["05:20","06:42","12:23","15:30","17:56","19:12"],["05:19","06:41","12:23","15:31","17:57","19:13"],["05:18","06:40","12:23","15:31","17:58","19:13"],["05:17","06:39","12:23","15:32","17:59","19:14"],["05:16","06:38","12:23","15:33","18:00","19:15"],["05:15","06:37","12:23","15:33","18:01","19:16"],["05:14","06:35","12:22","15:34","18:02","19:17"],["05:13","06:34","12:22","15:34","18:03","19:18"],["05:11","06:33","12:22","15:35","18:03","19:18"]],"3":[["05:10","06:32","12:22","15:35","18:04","19:19"],["05:09","06:31","12:22","15:36","18:05","19:20"],["05:08","06:29","12:21","15:36","18:06","19:21"],["05:06","06:28","12:21","15:37","18:07","19:22"],["05:05","06:27","12:21","15:37","18:08","19:22"],["05:04","06:25","12:21","15:38","18:08","19:23"],["05:03","06:24","12:20","15:38","18:09","19:24"],["05:01","06:23","12:20","15:38","18:10","19:25"],["05:00","06:22","12:20","15:39","18:11","19:26"],["04:59","06:20","12:20","15:39","18:12","19:27"],["04:57","06:19","12:19","15:40","18:13","19:27"],["04:56","06:18","12:19","15:40","18:13","19:28"],["04:55","06:16","12:19","15:40","18:14","19:29"],["04:53","06:15","12:19","15:41","18:15","19:30"],["04:52","06:14","12:18","15:41","18:16","19:31"],["04:50","06:12","12:18","15:41","18:17","19:32"],["04:49","06:11","12:18","15:42","18:17","19:32"],["04:48","06:09","12:18","15:42","18:18","19:33"],["04:46","06:08","12:17","15:42","18:19","19:34"],["04:45","06:07","12:17","15:42","18:20","19:35"],["04:43","06:05","12:17","15:43","18:20","19:36"],["04:42","06:04","12:16","15:43","18:21","19:37"],["04:40","06:03","12:16","15:43","18:22","19:38"],["04:39","06:01","12:16","15:43","18:23","19:38"],["04:37","06:00","12:15","15:44","18:24","19:39"],["04:36","05:59","12:15","15:44","18:24","19:40"],["04:34","05:57","12:15","15:44","18:25","19:41"],["04:33","05:56","12:15","15:44","18:26","19:42"],["04:31","05:54","12:14","15:44","18:27","19:43"],["04:30","05:53","12:14","15:45","18:27","19:44"],["04:28","05:52","12:14","15:45","18:28","19:45"]],"4":[["04:27","05:50","12:13","15:45","18:29","19:46"],["04:25","05:49","12:13","15:45","18:30","19:46"],["04:24","05:48","12:13","15:45","18:30","19:47"],["04:22","05:46","12:12","15:45","18:31","19:48"],["04:21","05:45","12:12","15:46","18:32","19:49"],["04:19","05:44","12:12","15:46","18:33","19:50"],["04:18","05:42","12:12","15:46","18:33","19:51"],["04:16","05:41","12:11","15:46","18:34","19:52"],["04:15","05:40","12:11","15:46","18:35","19:53"],["04:13","05:38","12:11","15:46","18:36","19:54"],["04:12","05:37","12:11","15:46","18:37","19:55"],["04:10","05:36","12:10","15:46","18:37","19:56"],["04:09","05:34","12:10","15:46","18:38","19:57"],["04:07","05:33","12:10","15:47","18:39","19:58"],["04:06","05:32","12:10","15:47","18:40","19:59"],["04:04","05:31","12:09","15:47","18:40","20:00"],["04:03","05:29","12:09","15:47","18:41","20:01"],["04:01","05:28","12:09","15:47","18:42","20:02"],["04:00","05:27","12:09","15:47","18:43","20:03"],["03:58","05:26","12:08","15:47","18:44","20:04"],["03:57","05:25","12:08","15:47","18:44","20:05"],["03:55","05:23","12:08","15:47","18:45","20:06"],["03:54","05:22","12:08","15:47","18:46","20:07"],["03:52","05:21","12:08","15:47","18:47","20:08"],["03:51","05:20","12:07","15:47","18:47","20:09"],["03:49","05:19","12:07","15:47","18:48","20:10"],["03:48","05:18","12:07","15:47","18:49","20:11"],["03:47","05:17","12:07","15:48","18:50","20:12"],["03:45","05:16","12:07","15:48","18:51","20:13"],["03:44","05:15","12:07","15:48","18:51","20:15"]],"5":[["03:43","05:13","12:07","15:48","18:52","20:16"],["03:41","05:12","12:06","15:48","18:53","20:17"],["03:40","05:11","12:06","15:48","18:54","20:18"],["03:39","05:10","12:06","15:48","18:55","20:19"],["03:37","05:10","12:06","15:48","18:55","20:20"],["03:36","05:09","12:06","15:48","18:56","20:21"],["03:35","05:08","12:06","15:48","18:57","20:22"],["03:34","05:07","12:06","15:48","18:58","20:23"],["03:32","05:06","12:06","15:48","18:58","20:24"],["03:31","05:05","12:06","15:48","18:59","20:25"],["03:30","05:04","12:06","15:48","19:00","20:26"],["03:29","05:03","12:06","15:49","19:01","20:28"],["03:28","05:03","12:06","15:49","19:02","20:29"],["03:27","05:02","12:06","15:49","19:02","20:30"],["03:26","05:01","12:06","15:49","19:03","20:31"],["03:24","05:00","12:06","15:49","19:04","20:32"],["03:23","05:00","12:06","15:49","19:05","20:33"],["03:22","04:59","12:06","15:49","19:05","20:34"],["03:21","04:58","12:06","15:49","19:06","20:35"],["03:20","04:58","12:06","15:49","19:07","20:36"],["03:20","04:57","12:06","15:50","19:08","20:37"],["03:19","04:56","12:06","15:50","19:08","20:38"],["03:18","04:56","12:06","15:50","19:09","20:39"],["03:17","04:55","12:06","15:50","19:10","20:40"],["03:16","04:55","12:06","15:50","19:10","20:41"],["03:15","04:54","12:07","15:50","19:11","20:42"],["03:15","04:54","12:07","15:50","19:12","20:43"],["03:14","04:54","12:07","15:50","19:12","20:44"],["03:13","04:53","12:07","15:51","19:13","20:45"],["03:13","04:53","12:07","15:51","19:14","20:45"],["03:12","04:52","12:07","15:51","19:14","20:46"]],"6":[["03:11","04:52","12:07","15:51","19:15","20:47"],["03:11","04:52","12:08","15:51","19:15","20:48"],["03:10","04:52","12:08","15:52","19:16","20:49"],["03:10","04:51","12:08","15:52","19:17","20:49"],["03:10","04:51","12:08","15:52","19:17","20:50"],["03:09","04:51","12:08","15:52","19:18","20:51"],["03:09","04:51","12:08","15:52","19:18","20:52"],["03:08","04:51","12:09","15:52","19:19","20:52"],["03:08","04:51","12:09","15:53","19:19","20:53"],["03:08","04:51","12:09","15:53","19:20","20:53"],["03:08","04:50","12:09","15:53","19:20","20:54"],["03:08","04:50","12:09","15:53","19:20","20:54"],["03:08","04:50","12:10","15:53","19:21","20:55"],["03:07","04:50","12:10","15:54","19:21","20:55"],["03:07","04:51","12:10","15:54","19:22","20:56"],["03:07","04:51","12:10","15:54","19:22","20:56"],["03:07","04:51","12:10","15:54","19:22","20:57"],["03:08","04:51","12:11","15:55","19:23","20:57"],["03:08","04:51","12:11","15:55","19:23","20:57"],["03:08","04:51","12:11","15:55","19:23","20:58"],["03:08","04:51","12:11","15:55","19:23","20:58"],["03:08","04:52","12:12","15:55","19:23","20:58"],["03:08","04:52","12:12","15:56","19:24","20:58"],["03:09","04:52","12:12","15:56","19:24","20:58"],["03:09","04:52","12:12","15:56","19:24","20:58"],["03:09","04:53","12:12","15:56","19:24","20:58"],["03:10","04:53","12:13","15:56","19:24","20:58"],["03:10","04:53","12:13","15:57","19:24","20:58"],["03:11","04:54","12:13","15:57","19:24","20:58"],["03:11","04:54","12:13","15:57","19:24","20:58"]],"7":[["03:12","04:55","12:13","15:57","19:24","20:58"],["03:12","04:55","12:14","15:57","19:24","20:58"],["03:13","04:56","12:14","15:58","19:24","20:57"],["03:14","04:56","12:14","15:58","19:24","20:57"],["03:14","04:56","12:14","15:58","19:24","20:57"],["03:15","04:57","12:14","15:58","19:23","20:56"],["03:16","04:58","12:14","15:58","19:23","20:56"],["03:17","04:58","12:15","15:58","19:23","20:56"],["03:17","04:59","12:15","15:59","19:23","20:55"],["03:18","04:59","12:15","15:59","19:22","20:55"],["03:19","05:00","12:15","15:59","19:22","20:54"],["03:20","05:00","12:15","15:59","19:22","20:53"],["03:21","05:01","12:15","15:59","19:21","20:53"],["03:21","05:02","12:15","15:59","19:21","20:52"],["03:22","05:02","12:16","15:59","19:21","20:51"],["03:23","05:03","12:16","15:59","19:20","20:51"],["03:24","05:03","12:16","15:59","19:20","20:50"],["03:25","05:04","12:16","15:59","19:19","20:49"],["03:26","05:05","12:16","15:59","19:19","20:48"],["03:27","05:05","12:16","15:59","19:18","20:48"],["03:28","05:06","12:16","15:59","19:17","20:47"],["03:29","05:07","12:16","15:59","19:17","20:46"],["03:30","05:07","12:16","15:59","19:16","20:45"],["03:31","05:08","12:16","15:59","19:15","20:44"],["03:32","05:09","12:16","15:59","19:15","20:43"],["03:33","05:10","12:16","15:59","19:14","20:42"],["03:34","05:10","12:16","15:59","19:13","20:41"],["03:35","05:11","12:16","15:59","19:13","20:40"],["03:36","05:12","12:16","15:59","19:12","20:39"],["03:37","05:12","12:16","15:59","19:11","20:38"],["03:38","05:13","12:16","15:58","19:10","20:37"]],"8":[["03:39","05:14","12:16","15:58","19:09","20:35"],["03:40","05:15","12:16","15:58","19:08","20:34"],["03:42","05:15","12:16","15:58","19:08","20:33"],["03:43","05:16","12:16","15:58","19:07","20:32"],["03:44","05:17","12:15","15:57","19:06","20:31"],["03:45","05:18","12:15","15:57","19:05","20:29"],["03:46","05:18","12:15","15:57","19:04","20:28"],["03:47","05:19","12:15","15:57","19:03","20:27"],["03:48","05:20","12:15","15:56","19:02","20:25"],["03:49","05:20","12:15","15:56","19:01","20:24"],["03:50","05:21","12:15","15:56","19:00","20:23"],["03:51","05:22","12:15","15:55","18:59","20:21"],["03:52","05:23","12:14","15:55","18:57","20:20"],["03:53","05:23","12:14","15:54","18:56","20:19"],["03:54","05:24","12:14","15:54","18:55","20:17"],["03:55","05:25","12:14","15:54","18:54","20:16"],["03:56","05:26","12:14","15:53","18:53","20:14"],["03:57","05:26","12:13","15:53","18:52","20:13"],["03:58","05:27","12:13","15:52","18:51","20:12"],["03:59","05:28","12:13","15:52","18:49","20:10"],["04:00","05:29","12:13","15:51","18:48","20:09"],["04:01","05:29","12:12","15:51","18:47","20:07"],["04:02","05:30","12:12","15:50","18:46","20:06"],["04:03","05:31","12:12","15:50","18:44","20:04"],["04:04","05:31","12:12","15:49","18:43","20:03"],["04:05","05:32","12:11","15:48","18:42","20:01"],["04:06","05:33","12:11","15:48","18:41","20:00"],["04:07","05:34","12:11","15:47","18:39","19:58"],["04:08","05:34","12:10","15:47","18:38","19:57"],["04:09","05:35","12:10","15:46","18:37","19:55"],["04:10","05:36","12:10","15:45","18:35","19:54"]],"9":[["04:11","05:36","12:09","15:45","18:34","19:52"],["04:12","05:37","12:09","15:44","18:33","19:50"],["04:13","05:38","12:09","15:43","18:31","19:49"],["04:14","05:38","12:08","15:42","18:30","19:47"],["04:14","05:39","12:08","15:42","18:29","19:46"],["04:15","05:40","12:08","15:41","18:27","19:44"],["04:16","05:41","12:07","15:40","18:26","19:43"],["04:17","05:41","12:07","15:39","18:24","19:41"],["04:18","05:42","12:07","15:39","18:23","19:40"],["04:19","05:43","12:06","15:38","18:22","19:38"],["04:20","05:43","12:06","15:37","18:20","19:37"],["04:21","05:44","12:06","15:36","18:19","19:35"],["04:21","05:45","12:05","15:35","18:18","19:34"],["04:22","05:45","12:05","15:35","18:16","19:32"],["04:23","05:46","12:05","15:34","18:15","19:31"],["04:24","05:47","12:04","15:33","18:13","19:29"],["04:25","05:47","12:04","15:32","18:12","19:27"],["04:25","05:48","12:04","15:31","18:10","19:26"],["04:26","05:49","12:03","15:30","18:09","19:24"],["04:27","05:50","12:03","15:29","18:08","19:23"],["04:28","05:50","12:03","15:28","18:06","19:21"],["04:29","05:51","12:02","15:27","18:05","19:20"],["04:29","05:52","12:02","15:27","18:03","19:19"],["04:30","05:52","12:01","15:26","18:02","19:17"],["04:31","05:53","12:01","15:25","18:01","19:16"],["04:32","05:54","12:01","15:24","17:59","19:14"],["04:33","05:55","12:00","15:23","17:58","19:13"],["04:33","05:55","12:00","15:22","17:56","19:11"],["04:34","05:56","12:00","15:21","17:55","19:10"],["04:35","05:57","11:59","15:20","17:54","19:08"]],"10":[["04:36","05:57","11:59","15:19","17:52","19:07"],["04:36","05:58","11:59","15:18","17:51","19:06"],["04:37","05:59","11:58","15:17","17:50","19:04"],["04:38","06:00","11:58","15:16","17:48","19:03"],["04:39","06:00","11:58","15:15","17:47","19:02"],["04:39","06:01","11:58","15:14","17:45","19:00"],["04:40","06:02","11:57","15:13","17:44","18:59"],["04:41","06:03","11:57","15:13","17:43","18:58"],["04:42","06:03","11:57","15:12","17:42","18:56"],["04:43","06:04","11:56","15:11","17:40","18:55"],["04:43","06:05","11:56","15:10","17:39","18:54"],["04:44","06:06","11:56","15:09","17:38","18:52"],["04:45","06:07","11:56","15:08","17:36","18:51"],["04:46","06:07","11:55","15:07","17:35","18:50"],["04:46","06:08","11:55","15:06","17:34","18:49"],["04:47","06:09","11:55","15:05","17:33","18:48"],["04:48","06:10","11:55","15:04","17:31","18:46"],["04:49","06:11","11:55","15:03","17:30","18:45"],["04:49","06:11","11:54","15:02","17:29","18:44"],["04:50","06:12","11:54","15:01","17:28","18:43"],["04:51","06:13","11:54","15:01","17:27","18:42"],["04:52","06:14","11:54","15:00","17:26","18:41"],["04:52","06:15","11:54","14:59","17:24","18:40"],["04:53","06:16","11:54","14:58","17:23","18:39"],["04:54","06:16","11:54","14:57","17:22","18:38"],["04:55","06:17","11:53","14:56","17:21","18:37"],["04:55","06:18","11:53","14:56","17:20","18:36"],["04:56","06:19","11:53","14:55","17:19","18:35"],["04:57","06:20","11:53","14:54","17:18","18:34"],["04:58","06:21","11:53","14:53","17:17","18:33"],["04:59","06:22","11:53","14:52","17:16","18:32"]],"11":[["04:59","06:23","11:53","14:52","17:15","18:31"],["05:00","06:24","11:53","14:51","17:14","18:31"],["05:01","06:24","11:53","14:50","17:13","18:30"],["05:02","06:25","11:53","14:50","17:12","18:29"],["05:03","06:26","11:53","14:49","17:11","18:28"],["05:03","06:27","11:53","14:48","17:11","18:28"],["05:04","06:28","11:53","14:48","17:10","18:27"],["05:05","06:29","11:53","14:47","17:09","18:26"],["05:06","06:30","11:53","14:46","17:08","18:26"],["05:07","06:31","11:53","14:46","17:08","18:25"],["05:07","06:32","11:54","14:45","17:07","18:24"],["05:08","06:33","11:54","14:45","17:06","18:24"],["05:09","06:34","11:54","14:44","17:05","18:23"],["05:10","06:35","11:54","14:44","17:05","18:23"],["05:11","06:36","11:54","14:43","17:04","18:22"],["05:12","06:37","11:54","14:43","17:04","18:22"],["05:12","06:38","11:54","14:42","17:03","18:21"],["05:13","06:38","11:55","14:42","17:03","18:21"],["05:14","06:39","11:55","14:42","17:02","18:21"],["05:15","06:40","11:55","14:41","17:02","18:20"],["05:16","06:41","11:55","14:41","17:01","18:20"],["05:16","06:42","11:56","14:41","17:01","18:20"],["05:17","06:43","11:56","14:40","17:00","18:19"],["05:18","06:44","11:56","14:40","17:00","18:19"],["05:19","06:45","11:56","14:40","17:00","18:19"],["05:20","06:46","11:57","14:40","16:59","18:19"],["05:20","06:47","11:57","14:40","16:59","18:19"],["05:21","06:48","11:57","14:40","16:59","18:19"],["05:22","06:49","11:58","14:39","16:59","18:18"],["05:23","06:50","11:58","14:39","16:59","18:18"]],"12":[["05:23","06:50","11:59","14:39","16:58","18:18"],["05:24","06:51","11:59","14:39","16:58","18:18"],["05:25","06:52","11:59","14:39","16:58","18:18"],["05:26","06:53","12:00","14:39","16:58","18:19"],["05:26","06:54","12:00","14:39","16:58","18:19"],["05:27","06:55","12:01","14:40","16:58","18:19"],["05:28","06:55","12:01","14:40","16:58","18:19"],["05:29","06:56","12:01","14:40","16:58","18:19"],["05:29","06:57","12:02","14:40","16:59","18:19"],["05:30","06:58","12:02","14:40","16:59","18:19"],["05:31","06:58","12:03","14:40","16:59","18:20"],["05:31","06:59","12:03","14:41","16:59","18:20"],["05:32","07:00","12:04","14:41","16:59","18:20"],["05:33","07:01","12:04","14:41","17:00","18:21"],["05:33","07:01","12:05","14:42","17:00","18:21"],["05:34","07:02","12:05","14:42","17:00","18:21"],["05:34","07:02","12:06","14:42","17:01","18:22"],["05:35","07:03","12:06","14:43","17:01","18:22"],["05:36","07:04","12:07","14:43","17:02","18:23"],["05:36","07:04","12:07","14:44","17:02","18:23"],["05:37","07:05","12:08","14:44","17:03","18:24"],["05:37","07:05","12:08","14:45","17:03","18:24"],["05:38","07:06","12:09","14:45","17:04","18:25"],["05:38","07:06","12:09","14:46","17:04","18:25"],["05:38","07:07","12:10","14:46","17:05","18:26"],["05:39","07:07","12:10","14:47","17:05","18:26"],["05:39","07:07","12:11","14:47","17:06","18:27"],["05:40","07:08","12:11","14:48","17:07","18:27"],["05:40","07:08","12:12","14:49","17:07","18:28"],["05:40","07:08","12:12","14:49","17:08","18:29"],["05:41","07:08","12:13","14:50","17:09","18:29"]]};
+
+  const PRAYERS = [
+    { key: "fajr",    name: "الفجر",  icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>' },
+    { key: "sunrise", name: "الشروق", icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>' },
+    { key: "dhuhr",   name: "الظهر",  icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>' },
+    { key: "asr",     name: "العصر",  icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 3v1"/><path d="M12 20v1"/><path d="M3 12h1"/><path d="M20 12h1"/><path d="m18.364 5.636-.707.707"/><path d="m6.343 17.657-.707.707"/></svg>' },
+    { key: "maghrib", name: "المغرب", icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>' },
+    { key: "isha",    name: "العشاء", icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>' }
+  ];
+
+  const MONTHS_AR = [
+    "كانون الثاني", "شباط", "آذار", "نيسان", "أيار", "حزيران",
+    "تموز", "آب", "أيلول", "تشرين الأول", "تشرين الثاني", "كانون الأول"
+  ];
+
+  const DAYS_AR = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+
+  // Verified Adhan voices (public HTTPS MP3 + offline chime fallback)
+  const ADHAN_VOICES = [
+    { id: "makkah",    name: "أذان الحرم المكي — علي بن أحمد ملا", sub: "صوت الحرم المكي الشهير", url: "./audio/adhan_makkah.mp3" },
+    { id: "afasy",     name: "أذان الشيخ مشاري راشد العفاسي",     sub: "صوت عذب وهادئ",         url: "./audio/adhan_afasy.mp3" },
+    { id: "minshawi",  name: "أذان الشيخ محمد صديق المنشاوي",     sub: "الأذان المصري الخاشع",   url: "./audio/adhan_minshawi.mp3" },
+    { id: "qatami",    name: "أذان الشيخ ناصر القطامي",            sub: "جودة عالية",            url: "./audio/adhan_qatami.mp3" },
+    { id: "zahrani",   name: "أذان الشيخ منصور الزهراني",          sub: "صوت ندي وخاشع",         url: "./audio/adhan_zahrani.mp3" },
+    { id: "chime",     name: "نغمة تنبيه هادئة (بدون إنترنت)",     sub: "تعمل دائماً حتى بلا شبكة", url: "" }
+  ];
+
+  // Verified Minshawi Murattal verses (EveryAyah.com) + Prophetic Duas for Tasbih goal completion
+  const MINSHAWI_REWARDS = [
+  {
+    "verse": "﴿الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾",
+    "ref": "سورة الرعد — الآية ٢٨",
+    "audio": "./audio/minshawi_013028.mp3",
+    "dua": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ، وَاجْعَلْ ذِكْرَكَ طُمَأْنِينَةً لِقَلْبِي."
+  },
+  {
+    "verse": "﴿فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ﴾",
+    "ref": "سورة البقرة — الآية ١٥٢",
+    "audio": "./audio/minshawi_002152.mp3",
+    "dua": "اللَّهُمَّ اجْعَلْنِي مِنَ الذَّاكِرِينَ لَكَ الشَّاكِرِينَ لِنِعْمَتِكَ، وَاذْكُرْنِي فِيمَنْ عِنْدَكَ."
+  },
+  {
+    "verse": "﴿وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ ۖ فَلْيَسْتَجِيبُوا لِي وَلْيُؤْمِنُوا بِي لَعَلَّهُمْ يَرْشُدُونَ﴾",
+    "ref": "سورة البقرة — الآية ١٨٦",
+    "audio": "./audio/minshawi_002186.mp3",
+    "dua": "اللَّهُمَّ يَا قَرِيبُ يَا مُجِيبُ، أَجِبْ دُعَائِي وَاشْرَحْ صَدْرِي وَيَسِّرْ أَمْرِي."
+  },
+  {
+    "verse": "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا اذْكُرُوا اللَّهَ ذِكْرًا كَثِيرًا﴾",
+    "ref": "سورة الأحزاب — الآية ٤١",
+    "audio": "./audio/minshawi_033041.mp3",
+    "dua": "اللَّهُمَّ اجْعَلْ لِسَانِي رَطْباً بِذِكْرِكَ، وَقَلْبِي عَامِراً بِحُبِّكَ وَخَشْيَتِكَ."
+  },
+  {
+    "verse": "﴿وَسَبِّحُوهُ بُكْرَةً وَأَصِيلًا﴾",
+    "ref": "سورة الأحزاب — الآية ٤٢",
+    "audio": "./audio/minshawi_033042.mp3",
+    "dua": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ."
+  },
+  {
+    "verse": "﴿هُوَ الَّذِي يُصَلِّي عَلَيْكُمْ وَمَلَائِكَتُهُ لِيُخْرِجَكُم مِّنَ الظُّلُمَاتِ إِلَى النُّورِ ۚ وَكَانَ بِالْمُؤْمِنِينَ رَحِيمًا﴾",
+    "ref": "سورة الأحزاب — الآية ٤٣",
+    "audio": "./audio/minshawi_033043.mp3",
+    "dua": "اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُوراً، وَفِي بَصَرِي نُوراً، وَفِي سَمْعِي نُوراً، وَأَخْرِجْنِي مِنَ الظُّلُمَاتِ إِلَى النُّورِ."
+  },
+  {
+    "verse": "﴿إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا﴾",
+    "ref": "سورة الأحزاب — الآية ٥٦",
+    "audio": "./audio/minshawi_033056.mp3",
+    "dua": "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ، وَارْزُقْنَا شَفَاعَتَهُ."
+  },
+  {
+    "verse": "﴿وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ۖ وَلَئِن كَفَرْتُمْ إِنَّ عَذَابِي لَشَدِيدٌ﴾",
+    "ref": "سورة إبراهيم — الآية ٧",
+    "audio": "./audio/minshawi_014007.mp3",
+    "dua": "اللَّهُمَّ لَكَ الْحَمْدُ حَتَّى تَرْضَى، وَلَكَ الْحَمْدُ إِذَا رَضِيتَ، وَلَكَ الْحَمْدُ بَعْدَ الرِّضَا."
+  },
+  {
+    "verse": "﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا﴾",
+    "ref": "سورة الشرح — الآية ٥",
+    "audio": "./audio/minshawi_094005.mp3",
+    "dua": "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلاً، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلاً."
+  },
+  {
+    "verse": "﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾",
+    "ref": "سورة الشرح — الآية ٦",
+    "audio": "./audio/minshawi_094006.mp3",
+    "dua": "اللَّهُمَّ فَرِّجْ هَمِّي وَنَفِّسْ كَرْبِي وَبَدِّلْ عُسْرِي يُسْراً قَرِيباً بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ."
+  },
+  {
+    "verse": "﴿وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ۚ وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ۚ إِنَّ اللَّهَ بَالِغُ أَمْرِهِ ۚ قَدْ جَعَلَ اللَّهُ لِكُلِّ شَيْءٍ قَدْرًا﴾",
+    "ref": "سورة الطلاق — الآية ٣",
+    "audio": "./audio/minshawi_065003.mp3",
+    "dua": "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ، وَارْزُقْنِي مِنْ حَيْثُ لَا أَحْتَسِبُ."
+  },
+  {
+    "verse": "﴿قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ﴾",
+    "ref": "سورة الزمر — الآية ٥٣",
+    "audio": "./audio/minshawi_039053.mp3",
+    "dua": "اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ، دِقَّهُ وَجِلَّهُ، وَأَوَّلَهُ وَآخِرَهُ، وَعَلَانِيَتَهُ وَسِرَّهُ."
+  },
+  {
+    "verse": "﴿وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ ۚ إِنَّ الَّذِينَ يَسْتَكْبِرُونَ عَنْ عِبَادَتِي سَيَدْخُلُونَ جَهَنَّمَ دَاخِرِينَ﴾",
+    "ref": "سورة غافر — الآية ٦٠",
+    "audio": "./audio/minshawi_040060.mp3",
+    "dua": "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنَ الْخَيْرِ كُلِّهِ عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ."
+  },
+  {
+    "verse": "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾",
+    "ref": "سورة البقرة — الآية ١٥٣",
+    "audio": "./audio/minshawi_002153.mp3",
+    "dua": "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي، رَبَّنَا وَتَقَبَّلْ دُعَاءِ، وَارْزُقْنِي صَبْراً جَمِيلاً."
+  },
+  {
+    "verse": "﴿وَمِنْهُم مَّن يَقُولُ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾",
+    "ref": "سورة البقرة — الآية ٢٠١",
+    "audio": "./audio/minshawi_002201.mp3",
+    "dua": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ."
+  },
+  {
+    "verse": "﴿رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ الْوَهَّابُ﴾",
+    "ref": "سورة آل عمران — الآية ٨",
+    "audio": "./audio/minshawi_003008.mp3",
+    "dua": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ، وَهَبْ لِي مِنْ لَدُنْكَ رَحْمَةً وَهُدًى."
+  },
+  {
+    "verse": "﴿وَسَارِعُوا إِلَىٰ مَغْفِرَةٍ مِّن رَّبِّكُمْ وَجَنَّةٍ عَرْضُهَا السَّمَاوَاتُ وَالْأَرْضُ أُعِدَّتْ لِلْمُتَّقِينَ﴾",
+    "ref": "سورة آل عمران — الآية ١٣٣",
+    "audio": "./audio/minshawi_003133.mp3",
+    "dua": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ، وَأَعُوذُ بِكَ مِنَ النَّارِ."
+  },
+  {
+    "verse": "﴿الَّذِينَ قَالَ لَهُمُ النَّاسُ إِنَّ النَّاسَ قَدْ جَمَعُوا لَكُمْ فَاخْشَوْهُمْ فَزَادَهُمْ إِيمَانًا وَقَالُوا حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ﴾",
+    "ref": "سورة آل عمران — الآية ١٧٣",
+    "audio": "./audio/minshawi_003173.mp3",
+    "dua": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ، اللَّهُمَّ احْفَظْنِي وَأَهْلِي مِنْ كُلِّ سُوءٍ وَمَكْرُوهٍ."
+  },
+  {
+    "verse": "﴿الَّذِينَ يَذْكُرُونَ اللَّهَ قِيَامًا وَقُعُودًا وَعَلَىٰ جُنُوبِهِمْ وَيَتَفَكَّرُونَ فِي خَلْقِ السَّمَاوَاتِ وَالْأَرْضِ رَبَّنَا مَا خَلَقْتَ هَٰذَا بَاطِلًا سُبْحَانَكَ فَقِنَا عَذَابَ النَّارِ﴾",
+    "ref": "سورة آل عمران — الآية ١٩١",
+    "audio": "./audio/minshawi_003191.mp3",
+    "dua": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الأَبْرَارِ."
+  },
+  {
+    "verse": "﴿وَاذْكُر رَّبَّكَ فِي نَفْسِكَ تَضَرُّعًا وَخِيفَةً وَدُونَ الْجَهْرِ مِنَ الْقَوْلِ بِالْغُدُوِّ وَالْآصَالِ وَلَا تَكُن مِّنَ الْغَافِلِينَ﴾",
+    "ref": "سورة الأعراف — الآية ٢٠٥",
+    "audio": "./audio/minshawi_007205.mp3",
+    "dua": "اللَّهُمَّ لَا تَجْعَلْنَا مِنَ الْغَافِلِينَ، وَارْزُقْنَا قَلْباً خَاشِعاً وَلِسَاناً ذَاكِراً وَعَمَلاً مُتَقَبَّلاً."
+  },
+  {
+    "verse": "﴿قُل لَّن يُصِيبَنَا إِلَّا مَا كَتَبَ اللَّهُ لَنَا هُوَ مَوْلَانَا ۚ وَعَلَى اللَّهِ فَلْيَتَوَكَّلِ الْمُؤْمِنُونَ﴾",
+    "ref": "سورة التوبة — الآية ٥١",
+    "audio": "./audio/minshawi_009051.mp3",
+    "dua": "اللَّهُمَّ رَضِّنِي بِقَضَائِكَ وَبَارِكْ لِي فِي قَدَرِكَ، وَعَلَيْكَ تَوَكَّلْتُ وَإِلَيْكَ أَنَبْتُ."
+  },
+  {
+    "verse": "﴿وَأَنِ اسْتَغْفِرُوا رَبَّكُمْ ثُمَّ تُوبُوا إِلَيْهِ يُمَتِّعْكُم مَّتَاعًا حَسَنًا إِلَىٰ أَجَلٍ مُّسَمًّى وَيُؤْتِ كُلَّ ذِي فَضْلٍ فَضْلَهُ﴾",
+    "ref": "سورة هود — الآية ٣",
+    "audio": "./audio/minshawi_011003.mp3",
+    "dua": "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ، اللَّهُمَّ مَتِّعْنَا بِالصِّحَّةِ وَالْعَافِيَةِ وَالْإِيمَانِ."
+  },
+  {
+    "verse": "﴿مَنْ عَمِلَ صَالِحًا مِّن ذَكَرٍ أَوْ أُنثَىٰ وَهُوَ مُؤْمِنٌ فَلَنُحْيِيَنَّهُ حَيَاةً طَيِّبَةً ۖ وَلَنَجْزِيَنَّهُمْ أَجْرَهُم بِأَحْسَنِ مَا كَانُوا يَعْمَلُونَ﴾",
+    "ref": "سورة النحل — الآية ٩٧",
+    "audio": "./audio/minshawi_016097.mp3",
+    "dua": "اللَّهُمَّ أَحْيِنَا حَيَاةً طَيِّبَةً، وَوَفِّقْنَا لِلْعَمَلِ الصَّالِحِ الَّذِي يُرْضِيكَ عَنَّا."
+  },
+  {
+    "verse": "﴿الْمَالُ وَالْبَنُونَ زِينَةُ الْحَيَاةِ الدُّنْيَا ۖ وَالْبَاقِيَاتُ الصَّالِحَاتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًا وَخَيْرٌ أَمَلًا﴾",
+    "ref": "سورة الكهف — الآية ٤٦",
+    "audio": "./audio/minshawi_018046.mp3",
+    "dua": "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ."
+  },
+  {
+    "verse": "﴿فَاصْبِرْ عَلَىٰ مَا يَقُولُونَ وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ الشَّمْسِ وَقَبْلَ غُرُوبِهَا ۖ وَمِنْ آنَاءِ اللَّيْلِ فَسَبِّحْ وَأَطْرَافَ النَّهَارِ لَعَلَّكَ تَرْضَىٰ﴾",
+    "ref": "سورة طه — الآية ١٣٠",
+    "audio": "./audio/minshawi_020130.mp3",
+    "dua": "اللَّهُمَّ ارْزُقْنِي الرِّضَا بَعْدَ الْقَضَاءِ، وَبَرْدَ الْعَيْشِ بَعْدَ الْمَوْتِ، وَلَذَّةَ النَّظَرِ إِلَى وَجْهِكَ الْكَرِيمِ."
+  },
+  {
+    "verse": "﴿قُلْ بِفَضْلِ اللَّهِ وَبِرَحْمَتِهِ فَبِذَٰلِكَ فَلْيَفْرَحُوا هُوَ خَيْرٌ مِّمَّا يَجْمَعُونَ﴾",
+    "ref": "سورة يونس — الآية ٥٨",
+    "audio": "./audio/minshawi_010058.mp3",
+    "dua": "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ وَرَحْمَتِكَ فَإِنَّهُ لَا يَمْلِكُهَا إِلَّا أَنْتَ."
+  },
+  {
+    "verse": "﴿اتْلُ مَا أُوحِيَ إِلَيْكَ مِنَ الْكِتَابِ وَأَقِمِ الصَّلَاةَ ۖ إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ ۗ وَلَذِكْرُ اللَّهِ أَكْبَرُ ۗ وَاللَّهُ يَعْلَمُ مَا تَصْنَعُونَ﴾",
+    "ref": "سورة العنكبوت — الآية ٤٥",
+    "audio": "./audio/minshawi_029045.mp3",
+    "dua": "اللَّهُمَّ اجْعَلِ الْقُرْآنَ رَبِيعَ قَلْبِي، وَنُورَ صَدْرِي، وَجَلَاءَ حُزْنِي، وَذَهَابَ هَمِّي."
+  },
+  {
+    "verse": "﴿فَاصْبِرْ عَلَىٰ مَا يَقُولُونَ وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ الشَّمْسِ وَقَبْلَ الْغُرُوبِ﴾",
+    "ref": "سورة ق — الآية ٣٩",
+    "audio": "./audio/minshawi_050039.mp3",
+    "dua": "اللَّهُمَّ أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ."
+  },
+  {
+    "verse": "﴿فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا﴾",
+    "ref": "سورة نوح — الآية ١٠",
+    "audio": "./audio/minshawi_071010.mp3",
+    "dua": "رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الْغَفُورُ، وَارْزُقْنِي بَرَكَةً فِي عُمُرِي وَرِزْقِي."
+  },
+  {
+    "verse": "﴿وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ﴾",
+    "ref": "سورة الضحى — الآية ٥",
+    "audio": "./audio/minshawi_093005.mp3",
+    "dua": "اللَّهُمَّ أَعْطِنِي حَتَّى تَرْضَى وَأَرْضِنِي بِمَا قَسَمْتَ لِي، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ."
+  }
+];
+
+  // Morning Adhkar (أذكار الصباح)
+  const MORNING_ADHKAR = [
+    {
+      id: "kursi", target: 1,
+      text: "﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾",
+      virtue: "من قالها حين يصبح أُجير من الجن حتى يمسي (آية الكرسي — مرة واحدة)"
+    },
+    {
+      id: "muawwidhat", target: 3,
+      text: "قراءة سورة الإخلاص ﴿قُلْ هُوَ اللَّهُ أَحَدٌ...﴾ وسورة الفلق ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ...﴾ وسورة الناس ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ...﴾",
+      virtue: "من قالها حين يصبح وحين يمسي ثلاث مرات كفته من كل شيء — رواه أبو داود والترمذي"
+    },
+    {
+      id: "sayyid", target: 1,
+      text: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",
+      virtue: "سيد الاستغفار — من قالها موقناً بها حين يصبح فمات من يومه دخل الجنة (البخاري)"
+    },
+    {
+      id: "asbahna", target: 1,
+      text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ.",
+      virtue: "من أذكار الصباح الثابتة — صحيح مسلم"
+    },
+    {
+      id: "bismillah", target: 3,
+      text: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.",
+      virtue: "من قالها ثلاثاً في الصباح لم يضره شيء — رواه أبو داود والترمذي"
+    },
+    {
+      id: "radeetu", target: 3,
+      text: "رَضِيتُ بِاللَّهِ رَبّاً، وَبِالإِسْلَامِ دِيناً، وَبِمُحَمَّدٍ ﷺ نَبِيّاً وَرَسُولاً.",
+      virtue: "من قالها ثلاثاً حين يصبح كان حقاً على الله أن يرضيه يوم القيامة"
+    },
+    {
+      id: "hasbi", target: 7,
+      text: "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.",
+      virtue: "من قالها سبع مرات كفاه الله ما أهمه من أمر الدنيا والآخرة"
+    },
+    {
+      id: "yahayyu", target: 1,
+      text: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.",
+      virtue: "دعاء عظيم للتوفيق وتفويض الأمر لله — رواه النسائي"
+    },
+    {
+      id: "afiyah", target: 1,
+      text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي.",
+      virtue: "لم يكن النبي ﷺ يدع هؤلاء الدعوات حين يمسي وحين يصبح — أبو داود"
+    },
+    {
+      id: "subhan", target: 100,
+      text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",
+      virtue: "من قالها مائة مرة حُطّت خطاياه وإن كانت مثل زبد البحر — متفق عليه"
+    }
+  ];
+
+  // Authentic Prophetic Duas (أدعية من السنة النبوية)
+  const PROPHETIC_DUAS = [
+    { title: "جامع خيري الدنيا والآخرة", text: "اللَّهُمَّ آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.", source: "متفق عليه — كان أكثر دعاء النبي ﷺ" },
+    { title: "دعاء الثبات على الدين", text: "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ.", source: "رواه الترمذي" },
+    { title: "دعاء الهدى والتقى والعفاف والغنى", text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى.", source: "صحيح مسلم" },
+    { title: "دعاء تفريج الهم والكرب", text: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ.", source: "صحيح البخاري" },
+    { title: "دعاء إصلاح الدين والدنيا والآخرة", text: "اللَّهُمَّ أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي، وَاجْعَلِ الْحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ.", source: "صحيح مسلم" },
+    { title: "دعاء العلم النافع والرزق الطيب", text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً.", source: "سنن ابن ماجه — بعد صلاة الفجر" },
+    { title: "دعاء الإعانة على الذكر والشكر", text: "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ.", source: "سنن أبي داود والنسائي" },
+    { title: "دعاء المغفرة والرحمة والرزق", text: "اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَعَافِنِي، وَارْزُقْنِي.", source: "صحيح مسلم" }
+  ];
+
+  const TASBIH_PRESETS = [
+    "سبحان الله",
+    "الحمد لله",
+    "الله أكبر",
+    "لا إله إلا الله",
+    "أستغفر الله العظيم",
+    "اللهم صلِّ على نبينا محمد",
+    "لا حول ولا قوة إلا بالله",
+    "سبحان الله وبحمده سبحان الله العظيم"
+  ];
+
+  // State
+  const state = {
+    activeTab: "today",
+    selectedDate: new Date(),
+    selectedMonth: new Date().getMonth() + 1,
+    theme: "light",
+    timeFormat: "12",
+    numerals: "ar",
+    chimeEnabled: true,
+    adhanVoice: "makkah",
+    lastChimedKey: "",
+    // Adhkar progress
+    adhkarCounts: {},
+    // Tasbih
+    tasbihDhikr: "سبحان الله",
+    tasbihCount: 0,
+    tasbihGoal: 33,
+    tasbihTotal: 0,
+    tasbihSound: true,
+    rewardIndex: 0
+  };
+
+  // Shared Audio Element for Adhan & Minshawi
+  const audioEl = new Audio();
+  let currentAudioMode = ""; // "adhan" | "verse" | ""
+
+  function stopAllAudio() {
+    try {
+      audioEl.pause();
+      audioEl.currentTime = 0;
+    } catch (e) {}
+    currentAudioMode = "";
+    document.getElementById("audioBar").classList.remove("visible");
+    document.getElementById("adhanQuickBtn").classList.remove("playing");
+    updateModalVerseBtn(false);
+  }
+
+  audioEl.addEventListener("ended", () => {
+    stopAllAudio();
+  });
+
+  audioEl.addEventListener("error", () => {
+    if (currentAudioMode === "adhan") {
+      playChime();
+      showToast("تعذر تحميل صوت الأذان — تم تشغيل نغمة التنبيه البديلة");
+    } else if (currentAudioMode === "verse") {
+      showToast("يتطلب تشغيل تلاوة المنشاوي اتصالاً بالإنترنت");
+    }
+    stopAllAudio();
+  });
+
+  function playAdhanVoice(voiceId) {
+    const voice = ADHAN_VOICES.find(v => v.id === voiceId) || ADHAN_VOICES[0];
+    stopAllAudio();
+    if (!voice.url) {
+      playChime();
+      showToast("تم تشغيل نغمة التنبيه الهادئة");
+      return;
+    }
+    currentAudioMode = "adhan";
+    audioEl.src = voice.url;
+    document.getElementById("audioBarTitle").textContent = voice.name;
+    document.getElementById("audioBar").classList.add("visible");
+    document.getElementById("adhanQuickBtn").classList.add("playing");
+    const p = audioEl.play();
+    if (p && p.catch) {
+      p.catch(() => {
+        playChime();
+        stopAllAudio();
+        showToast("اضغط لتشغيل الأذان أو تحقق من الاتصال");
+      });
+    }
+  }
+
+  function playMinshawiVerse(reward) {
+    stopAllAudio();
+    currentAudioMode = "verse";
+    audioEl.src = reward.audio;
+    document.getElementById("audioBarTitle").textContent = "تلاوة الشيخ محمد صديق المنشاوي";
+    document.getElementById("audioBar").classList.add("visible");
+    updateModalVerseBtn(true);
+    const p = audioEl.play();
+    if (p && p.catch) {
+      p.catch(() => {
+        updateModalVerseBtn(false);
+        document.getElementById("audioBar").classList.remove("visible");
+      });
+    }
+  }
+
+  function updateModalVerseBtn(isPlaying) {
+    const btn = document.getElementById("modalPlayVerseBtn");
+    if (btn) btn.textContent = isPlaying ? "إيقاف التلاوة" : "تشغيل التلاوة";
+  }
+
+  // Persistence
+  function loadPrefs() {
+    try {
+      const saved = localStorage.getItem("samarra_prayer_prefs_v2");
+      if (saved) {
+        const p = JSON.parse(saved);
+        if (p.theme === "dark" || p.theme === "light") state.theme = p.theme;
+        if (p.timeFormat === "12" || p.timeFormat === "24") state.timeFormat = p.timeFormat;
+        if (p.numerals === "ar" || p.numerals === "en") state.numerals = p.numerals;
+        if (typeof p.chimeEnabled === "boolean") state.chimeEnabled = p.chimeEnabled;
+        if (p.adhanVoice) state.adhanVoice = p.adhanVoice;
+        if (p.tasbihDhikr) state.tasbihDhikr = p.tasbihDhikr;
+        if (Number.isFinite(p.tasbihCount)) state.tasbihCount = p.tasbihCount;
+        if (Number.isFinite(p.tasbihGoal) && p.tasbihGoal > 0) state.tasbihGoal = p.tasbihGoal;
+        if (Number.isFinite(p.tasbihTotal)) state.tasbihTotal = p.tasbihTotal;
+        if (typeof p.tasbihSound === "boolean") state.tasbihSound = p.tasbihSound;
+        if (Number.isFinite(p.rewardIndex)) state.rewardIndex = p.rewardIndex;
+        if (p.adhkarCounts && typeof p.adhkarCounts === "object") state.adhkarCounts = p.adhkarCounts;
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        state.theme = "dark";
+      }
+    } catch (e) {}
+  }
+
+  function savePrefs() {
+    try {
+      localStorage.setItem("samarra_prayer_prefs_v2", JSON.stringify({
+        theme: state.theme,
+        timeFormat: state.timeFormat,
+        numerals: state.numerals,
+        chimeEnabled: state.chimeEnabled,
+        adhanVoice: state.adhanVoice,
+        tasbihDhikr: state.tasbihDhikr,
+        tasbihCount: state.tasbihCount,
+        tasbihGoal: state.tasbihGoal,
+        tasbihTotal: state.tasbihTotal,
+        tasbihSound: state.tasbihSound,
+        rewardIndex: state.rewardIndex,
+        adhkarCounts: state.adhkarCounts
+      }));
+    } catch (e) {}
+  }
+
+  // Helpers
+  function toDigits(str) {
+    const s = String(str);
+    if (state.numerals !== "ar") return s;
+    const ar = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+    return s.replace(/[0-9]/g, d => ar[Number(d)]);
+  }
+
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+
+  function isSameDay(a, b) {
+    return a.getFullYear() === b.getFullYear() &&
+           a.getMonth() === b.getMonth() &&
+           a.getDate() === b.getDate();
+  }
+
+  function getDaySchedule(dateObj) {
+    const m = dateObj.getMonth() + 1;
+    let d = dateObj.getDate();
+    let isLeapFallback = false;
+    const monthArr = PRAYER_DATA[String(m)];
+    if (m === 2 && d > 28) { d = 28; isLeapFallback = true; }
+    return { times: monthArr[d - 1], isLeapFallback };
+  }
+
+  function parseTimeToSec(hhmm) {
+    const parts = hhmm.split(":");
+    return Number(parts[0]) * 3600 + Number(parts[1]) * 60;
+  }
+
+  function formatPrayerTime(hhmm, includePeriod = true) {
+    const [hRaw, mRaw] = hhmm.split(":").map(Number);
+    if (state.timeFormat === "24") {
+      return { time: toDigits(pad2(hRaw) + ":" + pad2(mRaw)), period: "" };
+    }
+    const isPM = hRaw >= 12;
+    let h12 = hRaw % 12;
+    if (h12 === 0) h12 = 12;
+    return {
+      time: toDigits(pad2(h12) + ":" + pad2(mRaw)),
+      period: includePeriod ? (isPM ? "م" : "ص") : ""
+    };
+  }
+
+  function formatGregorian(dateObj) {
+    return `${DAYS_AR[dateObj.getDay()]}، ${toDigits(dateObj.getDate())} ${MONTHS_AR[dateObj.getMonth()]} ${toDigits(dateObj.getFullYear())}`;
+  }
+
+  function formatHijri(dateObj) {
+    try {
+      const fmt = new Intl.DateTimeFormat("ar-IQ-u-ca-islamic", { day: "numeric", month: "long", year: "numeric" });
+      return toDigits(fmt.format(dateObj));
+    } catch (e) {
+      return "التقويم الميلادي المعتمد";
+    }
+  }
+
+  function formatInputDate(dateObj) {
+    return `${dateObj.getFullYear()}-${pad2(dateObj.getMonth() + 1)}-${pad2(dateObj.getDate())}`;
+  }
+
+  // Toast
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  // Web Audio effects (chime + soft tasbih tick)
+  function playChime() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.16);
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime + i * 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.13, ctx.currentTime + i * 0.16 + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.16 + 0.5);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.16);
+        osc.stop(ctx.currentTime + i * 0.16 + 0.55);
+      });
+    } catch (e) {}
+  }
+
+  function playSoftTick() {
+    if (!state.tasbihSound) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(680, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(240, ctx.currentTime + 0.045);
+      gain.gain.setValueAtTime(0.09, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime);
+      osc.stop(ctx.currentTime + 0.055);
+    } catch (e) {}
+  }
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast(successMsg);
+    } catch (e) {
+      showToast("تعذر النسخ التلقائي");
+    }
+    document.body.removeChild(ta);
+  }
+
+  // Theme & Settings Sync
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", state.theme === "dark" ? "#071410" : "#0b3d2e");
+
+    const quickIcon = document.getElementById("themeQuickIcon");
+    quickIcon.innerHTML = state.theme === "dark"
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+      : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+
+    document.getElementById("themeLightBtn").classList.toggle("active", state.theme === "light");
+    document.getElementById("themeDarkBtn").classList.toggle("active", state.theme === "dark");
+    document.getElementById("fmt12Btn").classList.toggle("active", state.timeFormat === "12");
+    document.getElementById("fmt24Btn").classList.toggle("active", state.timeFormat === "24");
+    document.getElementById("numArBtn").classList.toggle("active", state.numerals === "ar");
+    document.getElementById("numEnBtn").classList.toggle("active", state.numerals === "en");
+    document.getElementById("chimeToggle").checked = state.chimeEnabled;
+    document.getElementById("tasbihSoundLabel").textContent = state.tasbihSound ? "الصوت: مفعل" : "الصوت: صامت";
+  }
+
+  // Render Today View
+  function renderToday(forceFullList = true) {
+    const now = new Date();
+    const viewingToday = isSameDay(state.selectedDate, now);
+    const { times, isLeapFallback } = getDaySchedule(state.selectedDate);
+
+    document.getElementById("gregorianDateText").textContent = formatGregorian(state.selectedDate);
+    document.getElementById("hijriDateText").textContent = formatHijri(state.selectedDate);
+    document.getElementById("datePickerInput").value = formatInputDate(state.selectedDate);
+    document.getElementById("todayReturnBanner").classList.toggle("visible", !viewingToday);
+    document.getElementById("leapNote").classList.toggle("visible", isLeapFallback);
+
+    const nowH = now.getHours(), nowM = now.getMinutes(), nowS = now.getSeconds();
+    const nowFmt = formatPrayerTime(pad2(nowH) + ":" + pad2(nowM), true);
+    document.getElementById("liveClock").textContent =
+      `${nowFmt.time}:${toDigits(pad2(nowS))}${nowFmt.period ? " " + nowFmt.period : ""}`;
+
+    const todaySched = getDaySchedule(now).times;
+    const nowSec = nowH * 3600 + nowM * 60 + nowS;
+    const secList = todaySched.map(parseTimeToSec);
+
+    let nextIdx = secList.findIndex(s => s > nowSec);
+    let prevIdx = -1, remainingSec = 0, intervalTotal = 1;
+    let nextTimeStr = "", nextName = "", prevName = "", isTomorrowFajr = false;
+
+    if (nextIdx === -1) {
+      isTomorrowFajr = true;
+      const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      const tmrFajr = getDaySchedule(tomorrow).times[0];
+      const tmrFajrSec = parseTimeToSec(tmrFajr) + 86400;
+      remainingSec = tmrFajrSec - nowSec;
+      intervalTotal = tmrFajrSec - secList[5];
+      nextIdx = 0; prevIdx = 5; nextTimeStr = tmrFajr; nextName = "الفجر (غداً)"; prevName = "العشاء";
+    } else if (nextIdx === 0) {
+      const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+      const yestIshaSec = parseTimeToSec(getDaySchedule(yesterday).times[5]) - 86400;
+      remainingSec = secList[0] - nowSec;
+      intervalTotal = secList[0] - yestIshaSec;
+      prevIdx = 5; nextTimeStr = todaySched[0]; nextName = "الفجر"; prevName = "العشاء";
+    } else {
+      prevIdx = nextIdx - 1;
+      remainingSec = secList[nextIdx] - nowSec;
+      intervalTotal = secList[nextIdx] - secList[prevIdx];
+      nextTimeStr = todaySched[nextIdx];
+      nextName = PRAYERS[nextIdx].name;
+      prevName = PRAYERS[prevIdx].name;
+    }
+
+    // Trigger selected Adhan on prayer entry (skip Sunrise)
+    if (state.chimeEnabled && remainingSec <= 1 && nextIdx !== 1) {
+      const chimeKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${nextIdx}`;
+      if (state.lastChimedKey !== chimeKey) {
+        state.lastChimedKey = chimeKey;
+        playAdhanVoice(state.adhanVoice);
+        showToast(`حان الآن موعد صلاة ${nextName}`);
+      }
+    }
+
+    const hrs = Math.floor(remainingSec / 3600);
+    const mins = Math.floor((remainingSec % 3600) / 60);
+    const secs = remainingSec % 60;
+    const elapsedPct = Math.max(0, Math.min(100, Math.round(((intervalTotal - remainingSec) / Math.max(1, intervalTotal)) * 100)));
+
+    const nextFmt = formatPrayerTime(nextTimeStr, true);
+    document.getElementById("currentStateLabel").textContent = `بعد ${prevName}`;
+    document.getElementById("nextPrayerLabel").textContent = isTomorrowFajr ? "الصلاة القادمة (غداً)" : "الصلاة القادمة";
+    document.getElementById("nextPrayerName").textContent = nextName;
+    document.getElementById("nextPrayerTime").textContent = `${nextFmt.time}${nextFmt.period ? " " + nextFmt.period : ""}`;
+    document.getElementById("countdownTimer").textContent = toDigits(`${pad2(hrs)}:${pad2(mins)}:${pad2(secs)}`);
+    document.getElementById("progressFill").style.width = `${elapsedPct}%`;
+    document.getElementById("prevPrayerFooter").textContent = `السابقة: ${prevName}`;
+    document.getElementById("progressPercent").textContent = toDigits(`${elapsedPct}%`);
+
+    if (!forceFullList) return;
+
+    document.getElementById("prayerList").innerHTML = PRAYERS.map((p, idx) => {
+      const fmt = formatPrayerTime(times[idx], true);
+      let rowClass = "prayer-row";
+      let statusText = "موعد الصلاة";
+
+      if (viewingToday) {
+        if (!isTomorrowFajr && idx === nextIdx) {
+          rowClass += " is-next"; statusText = "القادمة الآن";
+        } else if (idx === prevIdx && !(nextIdx === 0 && !isTomorrowFajr)) {
+          rowClass += " is-current"; statusText = "الوقت الحالي";
+        } else if (isTomorrowFajr || idx < nextIdx) {
+          rowClass += " is-passed"; statusText = "مضى وقتها";
+        } else {
+          statusText = "لاحقاً اليوم";
+        }
+      } else {
+        statusText = idx === 1 ? "وقت شروق الشمس" : "توقيت سامراء المعتمد";
+      }
+
+      return `
+        <div class="${rowClass}">
+          <div class="prayer-right">
+            <div class="prayer-icon">${p.icon}</div>
+            <div class="prayer-info">
+              <span class="prayer-name">${p.name}</span>
+              <span class="prayer-tag">${statusText}</span>
+            </div>
+          </div>
+          <div class="prayer-time-wrap">
+            <span class="prayer-time">${fmt.time}</span>
+            ${fmt.period ? `<span class="prayer-period">${fmt.period}</span>` : ""}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // Render Morning Adhkar & Prophetic Duas
+  function renderMorningAdhkar() {
+    const container = document.getElementById("morningAdhkarList");
+    let completedCount = 0;
+
+    container.innerHTML = MORNING_ADHKAR.map(item => {
+      const done = Number(state.adhkarCounts[item.id] || 0);
+      const isComplete = done >= item.target;
+      if (isComplete) completedCount++;
+      const remaining = Math.max(0, item.target - done);
+
+      return `
+        <div class="dhikr-card ${isComplete ? "done" : ""}" data-dhikr-id="${item.id}">
+          <p class="dhikr-text">${item.text}</p>
+          <p class="dhikr-virtue">${item.virtue}</p>
+          <div class="dhikr-footer">
+            <span class="dhikr-counter-badge">${isComplete ? "✓ تم الإنجاز" : `المتبقي: ${toDigits(remaining)} / ${toDigits(item.target)}`}</span>
+            <span style="font-size:0.74rem;color:var(--text-muted);font-weight:700;">${isComplete ? "تقبّل الله" : "اضغط للعدّ"}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const pct = Math.round((completedCount / MORNING_ADHKAR.length) * 100);
+    document.getElementById("adhkarProgressText").textContent =
+      `تم إنجاز ${toDigits(completedCount)} من ${toDigits(MORNING_ADHKAR.length)} أذكار`;
+    document.getElementById("adhkarProgressFill").style.width = `${pct}%`;
+
+    container.querySelectorAll(".dhikr-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const id = card.getAttribute("data-dhikr-id");
+        const item = MORNING_ADHKAR.find(x => x.id === id);
+        if (!item) return;
+        const current = Number(state.adhkarCounts[id] || 0);
+        if (current >= item.target) return;
+        state.adhkarCounts[id] = current + 1;
+        playSoftTick();
+        if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+        savePrefs();
+        renderMorningAdhkar();
+        if (state.adhkarCounts[id] === item.target) {
+          const allDone = MORNING_ADHKAR.every(x => Number(state.adhkarCounts[x.id] || 0) >= x.target);
+          if (allDone) {
+            openGoalCelebration("أتممت جميع أذكار الصباح بنجاح — بارك الله لك في يومك");
+          } else {
+            showToast("أحسنت! تم إكمال هذا الذكر");
+          }
+        }
+      });
+    });
+  }
+
+  function renderPropheticDuas() {
+    const container = document.getElementById("propheticDuasList");
+    container.innerHTML = PROPHETIC_DUAS.map((d, i) => `
+      <div class="dua-card">
+        <div class="dua-title">${d.title}</div>
+        <p class="dhikr-text" style="margin-bottom:8px;">${d.text}</p>
+        <div class="dhikr-footer">
+          <span class="dua-source">${d.source}</span>
+          <button class="copy-mini-btn" data-dua-idx="${i}" type="button">نسخ الدعاء</button>
+        </div>
+      </div>
+    `).join("");
+
+    container.querySelectorAll(".copy-mini-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const d = PROPHETIC_DUAS[Number(btn.getAttribute("data-dua-idx"))];
+        copyText(`${d.text}\n(${d.source})`, "تم نسخ الدعاء");
+      });
+    });
+  }
+
+  // Render Electronic Tasbih
+  function renderTasbihPresets() {
+    const wrap = document.getElementById("tasbihPresets");
+    wrap.innerHTML = TASBIH_PRESETS.map(text => {
+      const active = text === state.tasbihDhikr ? "active" : "";
+      return `<button class="chip-btn ${active}" data-preset="${text}" type="button">${text}</button>`;
+    }).join("");
+
+    wrap.querySelectorAll(".chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.tasbihDhikr = btn.getAttribute("data-preset");
+        state.tasbihCount = 0;
+        savePrefs();
+        renderTasbihPresets();
+        renderTasbihCounter();
+      });
+    });
+  }
+
+  function renderTasbihCounter() {
+    const circumference = 2 * Math.PI * 98; // ~615.75
+    const ratio = Math.min(1, state.tasbihCount / Math.max(1, state.tasbihGoal));
+    const offset = circumference * (1 - ratio);
+
+    document.getElementById("tasbihDhikrText").textContent = state.tasbihDhikr;
+    document.getElementById("tasbihCountNum").textContent = toDigits(state.tasbihCount);
+    document.getElementById("tasbihGoalStatus").textContent =
+      `الهدف: ${toDigits(state.tasbihGoal)} • الإجمالي الكلي: ${toDigits(state.tasbihTotal)}`;
+    document.getElementById("tasbihRingArc").style.strokeDashoffset = String(offset);
+
+    document.querySelectorAll("#goalChips .chip-btn").forEach(btn => {
+      btn.classList.toggle("active", Number(btn.getAttribute("data-goal")) === state.tasbihGoal);
+    });
+  }
+
+  function launchSparkles() {
+    const layer = document.getElementById("sparkleLayer");
+    layer.innerHTML = "";
+    const colors = ["#e5be5c", "#f7de93", "#22c55e", "#ffffff", "#189c77"];
+    for (let i = 0; i < 36; i++) {
+      const sp = document.createElement("div");
+      sp.className = "sparkle";
+      sp.style.left = `${Math.random() * 100}%`;
+      sp.style.top = `${-10 - Math.random() * 40}px`;
+      sp.style.background = colors[i % colors.length];
+      sp.style.width = `${6 + Math.random() * 6}px`;
+      sp.style.height = sp.style.width;
+      sp.style.animationDelay = `${Math.random() * 0.45}s`;
+      sp.style.animationDuration = `${1.4 + Math.random() * 0.9}s`;
+      layer.appendChild(sp);
+    }
+    setTimeout(() => { layer.innerHTML = ""; }, 2600);
+  }
+
+  let activeReward = MINSHAWI_REWARDS[0];
+  let activeRewardPos = 0;
+  function showRewardInModal(idx, customSub) {
+    activeRewardPos = idx % MINSHAWI_REWARDS.length;
+    activeReward = MINSHAWI_REWARDS[activeRewardPos];
+    if (customSub) document.getElementById("goalModalSub").textContent = customSub;
+    document.getElementById("modalVerseText").textContent = activeReward.verse;
+    document.getElementById("modalVerseRef").textContent = activeReward.ref;
+    document.getElementById("modalDuaText").textContent = activeReward.dua;
+    const numEl = document.getElementById("modalVerseNum");
+    if (numEl) numEl.textContent = `${toDigits(activeRewardPos + 1)} / ${toDigits(MINSHAWI_REWARDS.length)}`;
+    playMinshawiVerse(activeReward);
+  }
+
+  function openGoalCelebration(customSub) {
+    const idx = state.rewardIndex % MINSHAWI_REWARDS.length;
+    state.rewardIndex = (idx + 1) % MINSHAWI_REWARDS.length;
+    savePrefs();
+
+    const subText = customSub || `أتممت ${toDigits(state.tasbihGoal)} مرة من "${state.tasbihDhikr}" — تقبّل الله منك`;
+    document.getElementById("goalModal").classList.add("open");
+    launchSparkles();
+    showRewardInModal(idx, subText);
+  }
+
+  function handleTasbihTap(e) {
+    // Visual ripple
+    const btn = document.getElementById("tasbihTapBtn");
+    const rect = btn.getBoundingClientRect();
+    const ripple = document.createElement("span");
+    ripple.className = "ripple-circle";
+    const size = Math.max(rect.width, rect.height) * 0.55;
+    ripple.style.width = ripple.style.height = `${size}px`;
+    const cx = e.clientX ? (e.clientX - rect.left - size / 2) : (rect.width / 2 - size / 2);
+    const cy = e.clientY ? (e.clientY - rect.top - size / 2) : (rect.height / 2 - size / 2);
+    ripple.style.left = `${cx}px`;
+    ripple.style.top = `${cy}px`;
+    btn.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 550);
+
+    state.tasbihCount += 1;
+    state.tasbihTotal += 1;
+    playSoftTick();
+    if (navigator.vibrate) { try { navigator.vibrate(15); } catch (err) {} }
+    savePrefs();
+    renderTasbihCounter();
+
+    if (state.tasbihCount === state.tasbihGoal) {
+      openGoalCelebration();
+    }
+  }
+
+  // Render Adhan Voices List in Settings
+  function renderAdhanVoices() {
+    const container = document.getElementById("adhanVoiceList");
+    container.innerHTML = ADHAN_VOICES.map(v => {
+      const selected = v.id === state.adhanVoice ? "selected" : "";
+      return `
+        <div class="adhan-item ${selected}" data-voice-id="${v.id}">
+          <div>
+            <div class="adhan-item-name">${v.name}</div>
+            <div class="adhan-item-sub">${v.sub}</div>
+          </div>
+          <button class="adhan-preview-btn" data-preview-id="${v.id}" type="button">استماع</button>
+        </div>
+      `;
+    }).join("");
+
+    container.querySelectorAll(".adhan-item").forEach(row => {
+      row.addEventListener("click", (e) => {
+        if (e.target.closest(".adhan-preview-btn")) return;
+        state.adhanVoice = row.getAttribute("data-voice-id");
+        savePrefs();
+        renderAdhanVoices();
+        showToast("تم اختيار صوت الأذان");
+      });
+    });
+
+    container.querySelectorAll(".adhan-preview-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const vid = btn.getAttribute("data-preview-id");
+        state.adhanVoice = vid;
+        savePrefs();
+        renderAdhanVoices();
+        playAdhanVoice(vid);
+      });
+    });
+  }
+
+  // Render Monthly Schedule
+  function renderMonthPills() {
+    const container = document.getElementById("monthPills");
+    container.innerHTML = MONTHS_AR.map((name, i) => {
+      const m = i + 1;
+      return `<button class="month-pill ${m === state.selectedMonth ? "active" : ""}" data-month="${m}" type="button" role="tab">${toDigits(m)} • ${name}</button>`;
+    }).join("");
+
+    container.querySelectorAll(".month-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.selectedMonth = Number(btn.getAttribute("data-month"));
+        renderMonthPills();
+        renderMonthlyTable();
+      });
+    });
+
+    const activePill = container.querySelector(".month-pill.active");
+    if (activePill && activePill.scrollIntoView) {
+      activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  }
+
+  function renderMonthlyTable() {
+    const tbody = document.getElementById("monthlyTableBody");
+    const rows = PRAYER_DATA[String(state.selectedMonth)];
+    const now = new Date();
+    const isCurrentMonth = (now.getMonth() + 1) === state.selectedMonth;
+    const todayDay = now.getDate();
+
+    document.getElementById("monthlyCountBadge").textContent =
+      `${MONTHS_AR[state.selectedMonth - 1]} (${toDigits(rows.length)} يوماً)`;
+
+    tbody.innerHTML = rows.map((dayTimes, idx) => {
+      const dayNum = idx + 1;
+      const isToday = isCurrentMonth && dayNum === todayDay;
+      const cells = dayTimes.map(t => `<td>${formatPrayerTime(t, false).time}</td>`).join("");
+      return `<tr class="${isToday ? "today-row" : ""}" data-day="${dayNum}"><td>${toDigits(dayNum)}</td>${cells}</tr>`;
+    }).join("");
+
+    tbody.querySelectorAll("tr").forEach(tr => {
+      tr.addEventListener("click", () => {
+        const d = Number(tr.getAttribute("data-day"));
+        state.selectedDate = new Date(state.selectedDate.getFullYear(), state.selectedMonth - 1, d);
+        switchTab("today");
+        renderToday(true);
+        showToast(`تم عرض مواقيت ${toDigits(d)} ${MONTHS_AR[state.selectedMonth - 1]}`);
+      });
+    });
+
+    if (isCurrentMonth) {
+      const todayEl = tbody.querySelector(".today-row");
+      if (todayEl && todayEl.scrollIntoView) {
+        setTimeout(() => todayEl.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+      }
+    } else {
+      document.getElementById("tableScroll").scrollTop = 0;
+    }
+  }
+
+  // Tab Switching
+  function switchTab(tabName) {
+    state.activeTab = tabName;
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.getElementById(`view-${tabName}`).classList.add("active");
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+    });
+    if (tabName === "monthly") { renderMonthPills(); renderMonthlyTable(); }
+    if (tabName === "adhkar") { renderMorningAdhkar(); renderPropheticDuas(); }
+    if (tabName === "tasbih") { renderTasbihPresets(); renderTasbihCounter(); }
+    if (tabName === "settings") { renderAdhanVoices(); }
+  }
+
+  // Export Calendar Background Alerts (.ics) for iOS & Android
+  let icsScope = "month"; // "month" | "year"
+  let icsLeadMin = 0;     // 0 | 5 | 10
+
+  function exportCalendarIcs() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const startMonth = icsScope === "month" ? (now.getMonth() + 1) : 1;
+    const endMonth = icsScope === "month" ? (now.getMonth() + 1) : 12;
+    const obligatoryIdx = [0, 2, 3, 4, 5]; // Fajr, Dhuhr, Asr, Maghrib, Isha
+    const triggerStr = icsLeadMin === 0 ? "PT0M" : `-PT${icsLeadMin}M`;
+
+    const lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Samarra Prayer Times//AR",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "X-WR-CALNAME:مواقيت الصلاة - سامراء",
+      "X-WR-TIMEZONE:Asia/Baghdad",
+      "BEGIN:VTIMEZONE",
+      "TZID:Asia/Baghdad",
+      "BEGIN:STANDARD",
+      "DTSTART:19700101T000000",
+      "TZOFFSETFROM:+0300",
+      "TZOFFSETTO:+0300",
+      "TZNAME:AST",
+      "END:STANDARD",
+      "END:VTIMEZONE"
+    ];
+
+    const stamp = `${year}${pad2(now.getMonth() + 1)}${pad2(now.getDate())}T${pad2(now.getHours())}${pad2(now.getMinutes())}00Z`;
+    let eventCount = 0;
+
+    for (let m = startMonth; m <= endMonth; m++) {
+      const monthRows = PRAYER_DATA[String(m)];
+      for (let d = 1; d <= monthRows.length; d++) {
+        const times = monthRows[d - 1];
+        for (const pIdx of obligatoryIdx) {
+          const [hh, mm] = times[pIdx].split(":").map(Number);
+          const endTotal = hh * 60 + mm + 5;
+          const eh = Math.floor(endTotal / 60) % 24;
+          const em = endTotal % 60;
+          const dtStart = `${year}${pad2(m)}${pad2(d)}T${pad2(hh)}${pad2(mm)}00`;
+          const dtEnd = `${year}${pad2(m)}${pad2(d)}T${pad2(eh)}${pad2(em)}00`;
+          const pName = PRAYERS[pIdx].name;
+
+          lines.push(
+            "BEGIN:VEVENT",
+            `UID:samarra-${year}${pad2(m)}${pad2(d)}-${pIdx}@samarra-prayer`,
+            `DTSTAMP:${stamp}`,
+            `DTSTART;TZID=Asia/Baghdad:${dtStart}`,
+            `DTEND;TZID=Asia/Baghdad:${dtEnd}`,
+            `SUMMARY:صلاة ${pName} — سامراء`,
+            `DESCRIPTION:حان الآن موعد صلاة ${pName} حسب توقيت مدينة سامراء وضواحيها`,
+            "BEGIN:VALARM",
+            "ACTION:DISPLAY",
+            `DESCRIPTION:صلاة ${pName} — سامراء`,
+            `TRIGGER:${triggerStr}`,
+            "END:VALARM",
+            "END:VEVENT"
+          );
+          eventCount++;
+        }
+      }
+    }
+
+    lines.push("END:VCALENDAR");
+    const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = icsScope === "month"
+      ? `samarra_prayers_${year}_${pad2(startMonth)}.ics`
+      : `samarra_prayers_${year}_full.ics`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(`تم تنزيل ${toDigits(eventCount)} تنبيهاً — افتح الملف لإضافته للتقويم`);
+  }
+
+  // Export JSON
+  function exportJson() {
+    const payload = {
+      city: "مدينة سامراء وضواحيها",
+      format: "24-hour HH:MM [Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha]",
+      months: PRAYER_DATA
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "samarra_prayer_times_365.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("تم تنزيل ملف المواقيت (JSON)");
+  }
+
+  // Events
+  function initEvents() {
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+    });
+
+    document.getElementById("adhanQuickBtn").addEventListener("click", () => {
+      if (currentAudioMode === "adhan") stopAllAudio();
+      else playAdhanVoice(state.adhanVoice);
+    });
+
+    document.getElementById("stopAudioBarBtn").addEventListener("click", stopAllAudio);
+
+    document.getElementById("prevDayBtn").addEventListener("click", () => {
+      state.selectedDate = new Date(state.selectedDate.getFullYear(), state.selectedDate.getMonth(), state.selectedDate.getDate() - 1);
+      renderToday(true);
+    });
+
+    document.getElementById("nextDayBtn").addEventListener("click", () => {
+      state.selectedDate = new Date(state.selectedDate.getFullYear(), state.selectedDate.getMonth(), state.selectedDate.getDate() + 1);
+      renderToday(true);
+    });
+
+    document.getElementById("datePickerInput").addEventListener("change", (e) => {
+      if (!e.target.value) return;
+      const [y, m, d] = e.target.value.split("-").map(Number);
+      state.selectedDate = new Date(y, m - 1, d);
+      renderToday(true);
+    });
+
+    document.getElementById("returnTodayBtn").addEventListener("click", () => {
+      state.selectedDate = new Date();
+      renderToday(true);
+    });
+
+    document.getElementById("copyTodayBtn").addEventListener("click", () => {
+      const { times } = getDaySchedule(state.selectedDate);
+      const lines = [
+        "مواقيت الصلاة — مدينة سامراء وضواحيها",
+        `التاريخ: ${formatGregorian(state.selectedDate)}`,
+        ...PRAYERS.map((p, i) => {
+          const f = formatPrayerTime(times[i], true);
+          return `${p.name}: ${f.time}${f.period ? " " + f.period : ""}`;
+        })
+      ];
+      copyText(lines.join("\n"), "تم نسخ مواقيت اليوم");
+    });
+
+    document.getElementById("jumpMonthBtn").addEventListener("click", () => {
+      state.selectedMonth = state.selectedDate.getMonth() + 1;
+      switchTab("monthly");
+    });
+
+    // Adhkar sub-tabs
+    const subMorningBtn = document.getElementById("subMorningBtn");
+    const subDuasBtn = document.getElementById("subDuasBtn");
+    subMorningBtn.addEventListener("click", () => {
+      subMorningBtn.classList.add("active");
+      subDuasBtn.classList.remove("active");
+      document.getElementById("panelMorning").style.display = "block";
+      document.getElementById("panelDuas").style.display = "none";
+    });
+    subDuasBtn.addEventListener("click", () => {
+      subDuasBtn.classList.add("active");
+      subMorningBtn.classList.remove("active");
+      document.getElementById("panelDuas").style.display = "block";
+      document.getElementById("panelMorning").style.display = "none";
+    });
+    document.getElementById("resetAdhkarBtn").addEventListener("click", () => {
+      state.adhkarCounts = {};
+      savePrefs();
+      renderMorningAdhkar();
+      showToast("تمت إعادة تعيين أذكار الصباح");
+    });
+
+    // Tasbih events
+    document.getElementById("tasbihTapBtn").addEventListener("click", handleTasbihTap);
+    document.getElementById("tasbihResetBtn").addEventListener("click", () => {
+      state.tasbihCount = 0;
+      savePrefs();
+      renderTasbihCounter();
+      showToast("تم تصفير العداد");
+    });
+    document.getElementById("tasbihSoundBtn").addEventListener("click", () => {
+      state.tasbihSound = !state.tasbihSound;
+      savePrefs();
+      applyTheme();
+    });
+    document.querySelectorAll("#goalChips .chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.tasbihGoal = Number(btn.getAttribute("data-goal"));
+        state.tasbihCount = 0;
+        savePrefs();
+        renderTasbihCounter();
+        showToast(`تم تحديد الهدف: ${toDigits(state.tasbihGoal)}`);
+      });
+    });
+    document.getElementById("applyGoalBtn").addEventListener("click", () => {
+      const val = Number(document.getElementById("customGoalInput").value);
+      if (!Number.isFinite(val) || val < 1) {
+        showToast("أدخل رقماً صحيحاً أكبر من 0");
+        return;
+      }
+      state.tasbihGoal = Math.min(100000, Math.floor(val));
+      state.tasbihCount = 0;
+      document.getElementById("customGoalInput").value = "";
+      savePrefs();
+      renderTasbihCounter();
+      showToast(`تم تحديد الهدف: ${toDigits(state.tasbihGoal)}`);
+    });
+    document.getElementById("applyDhikrBtn").addEventListener("click", () => {
+      const txt = document.getElementById("customDhikrInput").value.trim();
+      if (!txt) return;
+      state.tasbihDhikr = txt;
+      state.tasbihCount = 0;
+      document.getElementById("customDhikrInput").value = "";
+      savePrefs();
+      renderTasbihPresets();
+      renderTasbihCounter();
+      showToast("تم تعيين الذكر المخصص");
+    });
+
+    // Goal Modal events
+    document.getElementById("modalNextVerseBtn").addEventListener("click", () => {
+      const nextPos = (activeRewardPos + 1) % MINSHAWI_REWARDS.length;
+      state.rewardIndex = (nextPos + 1) % MINSHAWI_REWARDS.length;
+      savePrefs();
+      showRewardInModal(nextPos);
+    });
+    document.getElementById("modalPlayVerseBtn").addEventListener("click", () => {
+      if (currentAudioMode === "verse" && !audioEl.paused) {
+        stopAllAudio();
+      } else {
+        playMinshawiVerse(activeReward);
+      }
+    });
+    document.getElementById("modalNewRoundBtn").addEventListener("click", () => {
+      stopAllAudio();
+      state.tasbihCount = 0;
+      savePrefs();
+      renderTasbihCounter();
+      document.getElementById("goalModal").classList.remove("open");
+    });
+    document.getElementById("modalCloseBtn").addEventListener("click", () => {
+      stopAllAudio();
+      document.getElementById("goalModal").classList.remove("open");
+    });
+
+    // Theme & display settings
+    document.getElementById("themeQuickBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      savePrefs(); applyTheme();
+    });
+    document.getElementById("themeLightBtn").addEventListener("click", () => { state.theme = "light"; savePrefs(); applyTheme(); });
+    document.getElementById("themeDarkBtn").addEventListener("click", () => { state.theme = "dark"; savePrefs(); applyTheme(); });
+    document.getElementById("fmt12Btn").addEventListener("click", () => {
+      state.timeFormat = "12"; savePrefs(); applyTheme(); renderToday(true);
+      if (state.activeTab === "monthly") renderMonthlyTable();
+    });
+    document.getElementById("fmt24Btn").addEventListener("click", () => {
+      state.timeFormat = "24"; savePrefs(); applyTheme(); renderToday(true);
+      if (state.activeTab === "monthly") renderMonthlyTable();
+    });
+    document.getElementById("numArBtn").addEventListener("click", () => {
+      state.numerals = "ar"; savePrefs(); applyTheme(); renderToday(true);
+      if (state.activeTab === "monthly") { renderMonthPills(); renderMonthlyTable(); }
+      if (state.activeTab === "adhkar") renderMorningAdhkar();
+      if (state.activeTab === "tasbih") renderTasbihCounter();
+    });
+    document.getElementById("numEnBtn").addEventListener("click", () => {
+      state.numerals = "en"; savePrefs(); applyTheme(); renderToday(true);
+      if (state.activeTab === "monthly") { renderMonthPills(); renderMonthlyTable(); }
+      if (state.activeTab === "adhkar") renderMorningAdhkar();
+      if (state.activeTab === "tasbih") renderTasbihCounter();
+    });
+    document.getElementById("chimeToggle").addEventListener("change", (e) => {
+      state.chimeEnabled = e.target.checked;
+      savePrefs();
+      showToast(state.chimeEnabled ? "تم تفعيل الأذان التلقائي" : "تم إيقاف الأذان التلقائي");
+    });
+
+    // Install tabs
+    const tabIosBtn = document.getElementById("tabIosBtn");
+    const tabAndroidBtn = document.getElementById("tabAndroidBtn");
+    const panelIos = document.getElementById("panelIos");
+    const panelAndroid = document.getElementById("panelAndroid");
+    tabIosBtn.addEventListener("click", () => {
+      tabIosBtn.style.background = "var(--primary)"; tabIosBtn.style.color = "#fff";
+      tabAndroidBtn.style.background = "var(--surface-2)"; tabAndroidBtn.style.color = "var(--text-muted)";
+      panelIos.classList.add("active"); panelAndroid.classList.remove("active");
+    });
+    tabAndroidBtn.addEventListener("click", () => {
+      tabAndroidBtn.style.background = "var(--primary)"; tabAndroidBtn.style.color = "#fff";
+      tabIosBtn.style.background = "var(--surface-2)"; tabIosBtn.style.color = "var(--text-muted)";
+      panelAndroid.classList.add("active"); panelIos.classList.remove("active");
+    });
+
+    document.getElementById("icsScopeMonthBtn").addEventListener("click", () => {
+      icsScope = "month";
+      document.getElementById("icsScopeMonthBtn").classList.add("active");
+      document.getElementById("icsScopeYearBtn").classList.remove("active");
+    });
+    document.getElementById("icsScopeYearBtn").addEventListener("click", () => {
+      icsScope = "year";
+      document.getElementById("icsScopeYearBtn").classList.add("active");
+      document.getElementById("icsScopeMonthBtn").classList.remove("active");
+    });
+    document.getElementById("icsLead0Btn").addEventListener("click", () => {
+      icsLeadMin = 0;
+      document.getElementById("icsLead0Btn").classList.add("active");
+      document.getElementById("icsLead5Btn").classList.remove("active");
+      document.getElementById("icsLead10Btn").classList.remove("active");
+    });
+    document.getElementById("icsLead5Btn").addEventListener("click", () => {
+      icsLeadMin = 5;
+      document.getElementById("icsLead5Btn").classList.add("active");
+      document.getElementById("icsLead0Btn").classList.remove("active");
+      document.getElementById("icsLead10Btn").classList.remove("active");
+    });
+    document.getElementById("icsLead10Btn").addEventListener("click", () => {
+      icsLeadMin = 10;
+      document.getElementById("icsLead10Btn").classList.add("active");
+      document.getElementById("icsLead0Btn").classList.remove("active");
+      document.getElementById("icsLead5Btn").classList.remove("active");
+    });
+    document.getElementById("exportIcsBtn").addEventListener("click", exportCalendarIcs);
+    document.getElementById("exportJsonBtn").addEventListener("click", exportJson);
+  }
+
+  // Boot
+  loadPrefs();
+  applyTheme();
+  initEvents();
+  renderToday(true);
+  renderMorningAdhkar();
+  renderPropheticDuas();
+  renderTasbihPresets();
+  renderTasbihCounter();
+  renderAdhanVoices();
+
+  let lastMinuteKey = "";
+  const timerId = setInterval(() => {
+    const now = new Date();
+    const minKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${now.getHours()}-${now.getMinutes()}`;
+    const shouldRefreshList = minKey !== lastMinuteKey;
+    lastMinuteKey = minKey;
+    renderToday(shouldRefreshList);
+  }, 1000);
+  window.addEventListener("beforeunload", () => clearInterval(timerId));
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./sw.js").catch(function() {});
+  });
+}
+</script>
+</body>
+</html>

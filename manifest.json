@@ -1,0 +1,27 @@
+{
+  "name": "مواقيت الصلاة — مدينة سامراء وضواحيها",
+  "short_name": "مواقيت سامراء",
+  "description": "جدول مواقيت الصلاة اليومية والسنوية لمدينة سامراء وضواحيها متزامن مع التاريخ الميلادي ويعمل بدون إنترنت.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#0b3d2e",
+  "theme_color": "#0b3d2e",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
